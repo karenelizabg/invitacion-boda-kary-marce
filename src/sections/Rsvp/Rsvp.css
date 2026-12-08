@@ -96,8 +96,8 @@
   padding: 3.6cqw 2cqw;
   border: 1px solid #7d5c47;
   border-radius: 999px;
-  background: #7d5c47;
-  color: #fff;
+  background: transparent;
+  color: #4a3326;
   font-family: var(--f-display);
   font-size: clamp(10px, 3.1cqw, 13px);
   font-weight: 600;

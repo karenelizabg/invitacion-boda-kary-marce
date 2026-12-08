@@ -47,8 +47,7 @@
 }
 
 .gifts-card__button:hover {
-  background: #4a3326;
-  color: #fff;
+  background: rgba(74, 51, 38, 0.1);
 }
 
 .gifts-card__flowers {
@@ -165,6 +164,10 @@
 .gift__panel .btn {
   margin-top: 0.75rem;
   padding-inline: 1.2rem;
+}
+.gift__panel .btn:hover {
+  background: rgba(74, 51, 38, 0.1);
+  color: var(--c-primary);
 }
 
 @keyframes gift-in {

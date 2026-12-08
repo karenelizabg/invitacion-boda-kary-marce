@@ -1,117 +1,91 @@
-/* Título, foto polaroid y panel café con borde curvo */
+/* Fondo de flores en relieve teñido de café y, encima, un óvalo claro con las ubicaciones */
 .places {
-  background: var(--c-bg);
+  padding: 3rem 0;
+  background: url('/images/textura-flores.jpg') center top / 100% auto, #a98b74;
+  background-blend-mode: multiply;
   text-align: center;
+  color: #4a3326;
   font-family: var(--f-venue, 'Forum', serif);
   font-weight: 400;
 }
-.places__heading {
-  padding-top: 3.5rem;
-  color: #4a3326;
-}
-.places__heading-pin {
-  display: block;
-  margin: 0 auto 0.4rem;
-}
-.places__title {
-  font-family: var(--f-highlight);
-  font-size: 3.4rem;
-  line-height: 1.2;
-}
-.places__heading + .place {
-  padding-top: 2rem;
-}
-.place + .place {
-  padding-top: 3.5rem;
-}
-.place__head {
-  margin-bottom: 1.4rem;
-}
-.place__label {
-  font-family: var(--f-highlight);
-  font-size: 3rem;
-  line-height: 1.2;
-}
-.place__time {
-  font-family: var(--f-highlight);
-  font-size: 2rem;
-  line-height: 1.3;
-}
-.place__frame {
-  position: relative;
-  z-index: 1;
-  width: 78%;
+/* Extremos en medio círculo: el radio es la mitad del ancho del óvalo */
+.places__oval {
+  width: 88%;
   margin-inline: auto;
-  box-shadow: 0 12px 30px rgba(40, 26, 16, 0.22);
+  padding: 20cqi 1.25rem 22cqi;
+  background: #f6f1e8;
+  border-radius: 44cqi;
+  box-shadow: 0 14px 34px rgba(50, 32, 20, 0.25);
 }
-/* El panel sube por detrás de la foto */
-.place__panel {
-  position: relative;
+.place {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: -36cqi;
-  padding: calc(36cqi + 2.5rem) 1.5rem 3.5rem;
-  color: #f6f4f0;
 }
-.place__panel::before {
+.place + .place {
+  margin-top: 1.8rem;
+}
+/* Línea corta que separa un lugar del otro */
+.place + .place::before {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: #7d5c47;
-  /* borde superior en medio círculo: la altura de la curva es la mitad del ancho */
-  border-radius: 50cqi 50cqi 0 0;
+  width: 1px;
+  height: 3rem;
+  margin: 0.4rem 0 1.8rem;
+  background: rgba(74, 51, 38, 0.5);
 }
-.place__panel > * {
-  position: relative;
+.place__label {
+  font-family: var(--f-highlight);
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+.place__time {
+  margin-top: 0.7rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+}
+.place__frame {
+  width: 78%;
+  box-shadow: 0 10px 24px rgba(40, 26, 16, 0.2);
+}
+/* Título escrito en la franja blanca de abajo de la polaroid */
+.place__frame.polaroid > .place__label {
+  display: grid;
+  place-items: center;
+  left: 0;
+  top: 79.6%;
+  width: 100%;
+  height: 20.4%;
+  font-size: 2.8rem;
+  line-height: 1;
 }
 .place__name {
-  font-size: 2rem;
+  margin-top: 1.4rem;
+  font-size: 1.7rem;
   line-height: 1.2;
 }
 .place__address {
-  max-width: 18rem;
-  margin-top: 0.8rem;
+  max-width: 15rem;
+  margin-top: 0.5rem;
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .place__button {
-  margin-top: 1.8rem;
+  margin-top: 1.3rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: min(19rem, 100%);
-  min-height: 52px;
-  border: 1px solid #fff;
+  gap: 0.5rem;
+  width: min(16rem, 100%);
+  min-height: 48px;
+  border: 1px solid #7d5c47;
   border-radius: 999px;
-  background: #fff;
+  background: transparent;
   color: #4a3326;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.3s;
 }
 .place__button:hover {
-  background: transparent;
-  color: #fff;
-}
-
-/* El segundo lugar invierte los colores: primero café, luego beige */
-.place:nth-of-type(even) {
-  background: #7d5c47;
-}
-.place:nth-of-type(even) .place__panel {
-  color: #4a3326;
-}
-.place:nth-of-type(even) .place__panel::before {
-  background: var(--c-bg);
-}
-.place:nth-of-type(even) .place__button {
-  border-color: #7d5c47;
-  background: #7d5c47;
-  color: #fff;
-}
-.place:nth-of-type(even) .place__button:hover {
-  background: transparent;
-  color: #4a3326;
+  background: rgba(125, 92, 71, 0.12);
 }
