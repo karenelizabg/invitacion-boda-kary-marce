@@ -1,7 +1,7 @@
 /* Tarjeta blanca sobre papel; el botón despliega las opciones en acordeón. */
 
 .section.gifts-section {
-  padding-block: 3.5rem 4rem;
+  padding-block: 1.5rem 4rem;
   background:
     linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
     url('/images/papel.jpg') center top / 100% auto;

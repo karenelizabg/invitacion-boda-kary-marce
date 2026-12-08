@@ -22,7 +22,7 @@ export default function Gallery({ title, eyebrow, images = [], placeholders = 6 
       <div className="gallery">
         {items.map((img, i) => (
           <Reveal key={i} delay={(i % 2) * 120} className={`gallery__item${img.wide ? ' gallery__item--wide' : ''}`}>
-            <figure className="gallery__frame">
+            <figure className={`gallery__frame polaroid polaroid--${img.wide ? 'horizontal' : 'tradicional'}`}>
               <Photo
                 src={img.src}
                 alt={img.alt}

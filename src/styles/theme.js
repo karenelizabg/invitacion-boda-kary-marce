@@ -6,15 +6,21 @@ export function applyTheme(theme, meta) {
   const root = document.documentElement
 
   Object.entries(theme.colors).forEach(([key, value]) => root.style.setProperty(`--c-${kebab(key)}`, value))
-  Object.entries(theme.fonts).forEach(([key, value]) => root.style.setProperty(`--f-${kebab(key)}`, value))
+  // La fuente de números va primero en cada familia: como solo trae dígitos, el resto cae en la siguiente.
+  Object.entries(theme.fonts).forEach(([key, value]) => {
+    const stack = theme.numbers ? `${theme.numbers.family}, ${value}` : value
+    root.style.setProperty(`--f-${kebab(key)}`, stack)
+  })
   Object.entries(theme.details).forEach(([key, value]) => root.style.setProperty(`--${kebab(key)}`, value))
 
-  if (theme.googleFonts && !document.querySelector('link[data-theme-fonts]')) {
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = theme.googleFonts
-    link.dataset.themeFonts = ''
-    document.head.appendChild(link)
+  if (!document.querySelector('link[data-theme-fonts]')) {
+    ;[theme.googleFonts, theme.numbers?.url].filter(Boolean).forEach((href) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = href
+      link.dataset.themeFonts = ''
+      document.head.appendChild(link)
+    })
   }
 
   if (meta) {

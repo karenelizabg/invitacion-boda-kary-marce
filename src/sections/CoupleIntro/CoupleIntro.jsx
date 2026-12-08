@@ -42,7 +42,7 @@ export default function CoupleIntro({
           </Reveal>
         )}
         {image && (
-          <Reveal className="intro__photo">
+          <Reveal className="intro__photo polaroid polaroid--cuadrado">
             <Photo src={image} alt={data.couple.displayNames} ratio="1 / 1" />
           </Reveal>
         )}

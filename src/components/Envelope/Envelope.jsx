@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import Photo from '@/components/ui/Photo'
 import Names from '@/components/ui/Names'
+import { img } from '@/utils/assets'
 import './Envelope.css'
 
 /**
- * Pantalla inicial con sobre. Al tocarlo: se abre la solapa, salen la foto y la carta con el mensaje,
- * y la pantalla se desvanece para mostrar la invitación.
+ * Pantalla inicial con sobre (mismo estilo que la invitación Nardo, en café).
+ * Al tocarlo la solapa gira, salen la carta y la foto, y el sobre baja para mostrar la invitación.
  * `onOpen` se llama en el gesto del usuario (ideal para iniciar la música); `onDone` al terminar la animación.
  */
 export default function Envelope({ config, couple, onOpen, onDone }) {
@@ -15,38 +15,50 @@ export default function Envelope({ config, couple, onOpen, onDone }) {
     if (stage !== 'closed') return
     setStage('opening')
     onOpen?.()
-    setTimeout(() => setStage('leaving'), 3800)
-    setTimeout(() => onDone?.(), 4700)
+    setTimeout(() => setStage('leaving'), 2900)
+    setTimeout(() => onDone?.(), 4400)
   }
 
   return (
     <div className={`envelope-screen is-${stage}`}>
-      <button
-        type="button"
-        className="envelope"
-        onClick={handleOpen}
-        aria-label={`${config.hint}: invitación de ${couple.displayNames}`}
-      >
-        <span className="envelope__back" />
-        <span className="envelope__photo">
-          <Photo src={config.photo} ratio="1 / 1" alt={`Foto de ${couple.displayNames}`} />
-        </span>
-        <span className="envelope__card">
-          <span className="eyebrow">{config.caption}</span>
-          <span className="envelope__names script">
+      <p className="env__title">{config.title}</p>
+      <div className="env">
+        <div className="env__part env__back" />
+        <div className="env__letter">
+          <p className="env__letter-tag">{config.caption}</p>
+          <p className="env__letter-names">
             <Names text={couple.displayNames} />
-          </span>
-          {config.message && <span className="envelope__message">{config.message}</span>}
-        </span>
-        <span className="envelope__front" />
-        <span className="envelope__flap" />
-        <span className="envelope__seal">
-          <span className="script">
-            <Names text={couple.monogram} />
-          </span>
-        </span>
-      </button>
-      <p className="envelope-screen__hint">{config.hint}</p>
+          </p>
+        </div>
+        {config.photo && (
+          <div className="env__photo polaroid polaroid--cuadrado">
+            <img src={config.photo} alt={`Foto de ${couple.displayNames}`} />
+          </div>
+        )}
+        <div className="env__part env__pocket env__pocket--left" />
+        <div className="env__part env__pocket env__pocket--right" />
+        <div className="env__part env__pocket env__pocket--bottom" />
+        <div className="env__flapwrap">
+          {/* Solapa con la punta redondeada */}
+          <svg className="env__flap" viewBox="0 0 1000 592" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0H1000L544 540Q500 600 456 540Z" />
+          </svg>
+          <div className="env__lace env__lace--left" />
+          <div className="env__lace env__lace--right" />
+        </div>
+        <img className="env__seal" src={img('sobre-sello.webp')} alt="" />
+        <img className="env__flowers" src={img('sobre-flores.webp')} alt="" />
+        {/* Toda la superficie del sobre abre la invitación */}
+        <button
+          type="button"
+          className="env__hit"
+          onClick={handleOpen}
+          aria-label={`${config.hint}: invitación de ${couple.displayNames}`}
+        />
+        <p className="env__hint" aria-hidden="true">
+          {config.hint}
+        </p>
+      </div>
     </div>
   )
 }

@@ -17,19 +17,12 @@
 .gallery__frame {
   position: relative;
   margin: 0;
-  padding: 0.6rem 0.6rem 2.2rem;
-  background: #fbf9f5; /* marco blanco */
   box-shadow: 0 10px 22px rgba(35, 50, 74, 0.22);
   transform: rotate(-3deg);
 }
 
 .gallery__item:nth-child(even) .gallery__frame {
   transform: rotate(2.5deg);
-}
-
-.gallery__frame .photo {
-  border: 0;
-  border-radius: 0;
 }
 
 /* Sello de cera sobre la esquina superior del marco */
@@ -72,7 +65,6 @@
 
 .gallery .gallery__item--wide .gallery__frame {
   transform: rotate(-1deg);
-  padding: 0.75rem 0.75rem 2.6rem;
 }
 
 @media (min-width: 52rem) {

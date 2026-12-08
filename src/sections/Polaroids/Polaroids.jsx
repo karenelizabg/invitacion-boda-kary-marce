@@ -17,7 +17,7 @@ export default function Polaroids({ data, images = [], showFamily = false }) {
       )}
       {images.map((image, i) => (
         <Reveal key={i} delay={i * 150} className="polaroids__item">
-          <figure className="polaroids__frame">
+          <figure className="polaroids__frame polaroid polaroid--tradicional">
             <Photo src={image.src} alt={image.alt || `Foto de ${data.couple.displayNames}`} ratio="4 / 5" />
           </figure>
         </Reveal>

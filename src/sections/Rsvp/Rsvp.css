@@ -1,78 +1,195 @@
-.rsvp {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  max-width: 26rem;
+/* Sobre abierto con tarjeta, sello y flores (mismo estilo que la invitación de Sarah, en café).
+   Todo se mide en cqw (ancho del sobre) para conservar la proporción en cualquier celular. */
+.section.rsvp-section {
+  overflow: hidden;
+  padding-block: 3.5rem 4rem;
+  background: #7d5c47;
+}
+
+/* Sobre y tarjeta comparten celda: la tarjeta lo estira si el formulario crece. */
+.rsvp__stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 440px);
   margin-inline: auto;
+  container-type: inline-size;
 }
 
-.field {
+.rsvp__envelope {
+  grid-area: 1 / 1;
+  align-self: start;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1619 / 1731;
+  /* el sobre original es verde: se tiñe a un beige kraft */
+  filter: grayscale(1) sepia(0.45) brightness(1.4) drop-shadow(0 14px 22px rgba(30, 18, 10, 0.35));
+}
+
+.rsvp__card {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: center;
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-
-.field > span {
-  font-size: 0.68rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--c-muted);
-}
-
-.field input[type='text'],
-.field select {
-  width: 100%;
-  padding: 0.7rem 0;
-  border: 0;
-  border-bottom: 1px solid rgba(35, 50, 74, 0.35);
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 1.05rem;
-}
-
-.field select option {
-  color: #23324a;
-}
-
-.field input:focus,
-.field select:focus {
-  outline: none;
-  border-bottom-color: var(--c-accent);
-}
-
-.field--choice {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 1.6rem;
-}
-
-.field--choice label {
-  display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 3cqw;
+  width: 84%;
+  margin-top: 15cqw;
+  padding: 16cqw 9cqw 9cqw;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: #4a3326;
+  font-family: var(--f-display);
+  text-align: center;
+}
+
+/* Sello centrado sobre el borde superior de la tarjeta */
+.rsvp__seal {
+  position: absolute;
+  z-index: 4;
+  top: 4.7cqw;
+  left: 50%;
+  width: 22cqw;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.rsvp__flowers {
+  position: absolute;
+  z-index: 5;
+  top: 74cqw;
+  left: -9%;
+  width: 27%;
+  rotate: -45deg;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.rsvp-section--open .rsvp__flowers {
+  opacity: 0;
+}
+
+.rsvp__lead {
+  font-size: clamp(13px, 4.2cqw, 18px);
+  line-height: 1.45;
+}
+
+.rsvp__lead strong {
+  display: block;
+  margin: 1.2cqw 0 1.6cqw;
+  font-size: clamp(26px, 11cqw, 46px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.rsvp__deadline {
+  font-size: clamp(12px, 3.5cqw, 15px);
+  font-style: italic;
+}
+
+.rsvp__button {
+  display: block;
+  width: 100%;
+  padding: 3.6cqw 2cqw;
+  border: 1px solid #7d5c47;
+  border-radius: 999px;
+  background: #7d5c47;
+  color: #fff;
+  font-family: var(--f-display);
+  font-size: clamp(10px, 3.1cqw, 13px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.field--choice input {
-  accent-color: var(--c-accent);
-}
-
-.rsvp .btn {
-  margin-top: 0.6rem;
-}
-
-.rsvp .btn.is-disabled {
+.rsvp__button.is-disabled {
   opacity: 0.45;
   pointer-events: none;
 }
 
+.rsvp__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8cqw;
+  width: 100%;
+  font-family: var(--f-body);
+}
+
+.rsvp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rsvp__field input,
+.rsvp__field select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #d8c8b8;
+  border-radius: 10px;
+  background: #fff;
+  color: #4a3326;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rsvp__field input:focus,
+.rsvp__field select:focus {
+  outline: none;
+  border-color: #7d5c47;
+}
+
+.rsvp__choice {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+}
+
+.rsvp__choice label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.rsvp__choice input {
+  accent-color: #7d5c47;
+}
+
 .rsvp__hint {
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--c-muted);
+  font-size: 12px;
+}
+
+.rsvp__cancel {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

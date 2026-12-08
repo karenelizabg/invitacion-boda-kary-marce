@@ -42,14 +42,7 @@
   z-index: 1;
   width: 78%;
   margin-inline: auto;
-  padding: 0.9rem 0.9rem 3.2rem;
-  background: #fff;
   box-shadow: 0 12px 30px rgba(40, 26, 16, 0.22);
-}
-.place__photo {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 /* El panel sube por detrás de la foto */
 .place__panel {

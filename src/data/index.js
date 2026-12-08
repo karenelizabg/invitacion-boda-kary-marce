@@ -87,8 +87,9 @@ export const invitation = {
   /* 6 ─ MÚSICA ───────────────────────────────────────────────────────────── */
   music: {
     enabled: true,
-    src: audio('marry-you.mp3'), // PENDIENTE: colocar el archivo en /public/audio
-    title: 'Marry You',
+    src: audio('risk-it-all.mp3'),
+    startAt: 18, // segundo en el que empieza (y al que regresa cuando termina)
+    title: 'Risk It All',
     artist: 'Bruno Mars',
     volume: 0.5,
   },
@@ -118,6 +119,12 @@ export const invitation = {
       display: '"Cormorant Garamond", Georgia, serif', // títulos y números grandes
       body: '"Jost", system-ui, sans-serif', // texto
     },
+    // Todos los números de la invitación van en Cardo. Se descarga solo con dígitos y ":",
+    // así que las letras siguen usando la tipografía de cada texto.
+    numbers: {
+      family: '"Cardo"',
+      url: 'https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&text=0123456789%3A&display=swap',
+    },
     googleFonts:
       'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&display=swap',
     details: {
@@ -127,11 +134,11 @@ export const invitation = {
 
   /* 8 ─ SOBRE ────────────────────────────────────────────────────────────── */
   envelope: {
-    enabled: false, // desactivado por el momento; poner true para volver a mostrar el sobre
+    enabled: true, // poner false para quitar el sobre
+    title: 'Tienes una invitación especial', // frase arriba del sobre
     hint: 'Toca para abrir',
     caption: 'Estás invitado', // PROVISIONAL
-    photo: img(''), // PENDIENTE: foto de la pareja que sale del sobre (si no hay, se muestra un marco)
-    message: 'Con alegría, nos casamos. Acompáñanos en nuestro día.', // PROVISIONAL: mensaje de la tarjeta
+    photo: img('foto-sobre.jpg'), // foto de la pareja que sale del sobre
   },
 
   /* 9 ─ SECCIONES ────────────────────────────────────────────────────────── */
@@ -144,7 +151,7 @@ export const invitation = {
       type: 'couple',
       enabled: true,
       props: {
-        greeting: 'Queridos familiares y amigos',
+        greeting: 'Queridos familiares\ny amigos', // \n marca el salto de línea
         image: img('bienvenida.jpg'), // foto antes de la fecha
         showSaveDate: false, // el calendario ahora es su propia sección (calendar)
         showHeadingYear: true,
@@ -197,6 +204,29 @@ export const invitation = {
     },
 
     {
+      type: 'rsvp',
+      enabled: true,
+      props: {
+        title: 'Confirma tu asistencia',
+        message: 'para ti. Nos encantaría contar con tu presencia en este día tan especial.', // PROVISIONAL
+        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
+        deadline: '2027-03-01',
+        countryCode: '52',
+        // PENDIENTE: confirmar a quién pertenece cada número.
+        contacts: [
+          { label: 'Kary', number: '3173831808' },
+          { label: 'Marce', number: '3171047139' },
+        ],
+        questions: {
+          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
+          dietary: { enabled: false, label: 'Restricciones alimenticias' },
+          song: { enabled: false, label: 'Canción para bailar' },
+          transport: { enabled: false, label: '¿Necesitas transporte?' },
+        },
+      },
+    },
+
+    {
       type: 'dressCode',
       enabled: true,
       props: {
@@ -230,31 +260,9 @@ export const invitation = {
     },
 
     {
-      type: 'rsvp',
-      enabled: true,
-      props: {
-        title: 'Confirma tu asistencia',
-        message: 'Será un honor contar contigo.', // PROVISIONAL
-        deadline: '2027-03-01',
-        countryCode: '52',
-        // PENDIENTE: confirmar a quién pertenece cada número.
-        contacts: [
-          { label: 'Kary', number: '3173831808' },
-          { label: 'Marce', number: '3171047139' },
-        ],
-        questions: {
-          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
-          dietary: { enabled: false, label: 'Restricciones alimenticias' },
-          song: { enabled: false, label: 'Canción para bailar' },
-          transport: { enabled: false, label: '¿Necesitas transporte?' },
-        },
-      },
-    },
-
-    {
       type: 'closing',
       enabled: true,
-      props: { message: 'Gracias por acompañarnos.', signature: '', photo: img('') }, // PROVISIONAL
+      props: { message: 'Gracias por acompañarnos.', signature: '', photo: img('despedida.jpg') }, // mensaje PROVISIONAL
     },
   ],
 }

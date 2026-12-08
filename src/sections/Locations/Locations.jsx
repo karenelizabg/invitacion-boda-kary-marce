@@ -15,7 +15,7 @@ export default function Locations({ data, title = 'Ubicaciones', buttonLabel = '
       </Reveal>
       {Object.entries(data.venues).map(([key, v]) => (
         <article className="place" key={key}>
-          <Reveal className="place__frame">
+          <Reveal className="place__frame polaroid polaroid--cuadrado">
             {v.photo && <img className="place__photo" src={v.photo} alt={v.name} loading="lazy" decoding="async" />}
           </Reveal>
           <div className="place__panel">

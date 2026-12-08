@@ -1,38 +1,52 @@
+/* Tarjeta blanca sobre papel, igual que la de Regalos */
+.section.dress-section {
+  padding-block: 4rem 1.5rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
+    url('/images/papel.jpg') center top / 100% auto;
+  color: #4a3326;
+}
+
 .dress {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.1rem;
+  width: 92%;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
+  font-family: var(--f-display);
   text-align: center;
 }
 
-.dress__code {
-  margin: 0;
-  font-family: var(--f-body);
-  font-size: clamp(1.1rem, 4vw, 1.3rem);
-  font-weight: 700;
-  letter-spacing: 0.4em;
+.dress__title {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 9cqi, 2.6rem);
+  font-weight: 400;
   text-transform: uppercase;
-  color: var(--c-text);
+}
+
+.dress__code {
+  margin: 0.6rem 0 0;
+  font-size: 1.35rem;
+  font-style: italic;
 }
 
 .dress__note {
-  max-width: 26rem;
-  margin: 0.4rem 0 0;
-  font-size: 0.85rem;
-  line-height: 2;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--c-muted);
+  max-width: 20rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
 }
 
 .dress__colors {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 2rem;
   list-style: none;
-  margin: 1.2rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
 }
 
@@ -40,16 +54,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--c-muted);
+  gap: 0.6rem;
+  font-size: 1rem;
 }
 
 .dress__swatch {
-  width: 6.5rem;
-  height: 6.5rem;
-  overflow: visible;
-  filter: drop-shadow(0 4px 8px rgba(35, 50, 74, 0.15));
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid rgba(74, 51, 38, 0.3);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(74, 51, 38, 0.12);
 }

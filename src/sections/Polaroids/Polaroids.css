@@ -3,10 +3,10 @@
   background: var(--c-bg);
 }
 
-/* Tarjeta con papás y padrinos, cargada a la derecha */
+/* Tarjeta con papás y padrinos, centrada */
 .polaroids__card {
-  width: 76%;
-  margin: 0 0 0 auto; /* pegada a la orilla derecha */
+  width: 82%;
+  margin: 0 auto;
   padding: 3rem 0.5rem 4.5rem;
   /* Textura de papel (papel.jpg) teñida de café */
   background: url('/images/papel.jpg') center / cover, #8c6851;
@@ -50,7 +50,7 @@
 }
 
 .polaroids__item ~ .polaroids__item {
-  margin-top: -2rem;
+  margin-top: calc(-2rem - 30px);
 }
 
 .polaroids__item:nth-of-type(odd) {
@@ -63,18 +63,10 @@
 
 .polaroids__frame {
   margin: 0;
-  padding: 0.45rem 0.45rem 1.9rem;
-  background: #fbf9f5;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
   transform: rotate(5deg);
 }
 
 .polaroids__item:nth-of-type(even) .polaroids__frame {
   transform: rotate(-5deg);
-}
-
-.polaroids__frame .photo {
-  width: 100%;
-  border: 0;
-  border-radius: 0;
 }

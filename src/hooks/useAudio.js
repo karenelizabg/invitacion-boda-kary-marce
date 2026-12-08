@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * Música de fondo. `available` pasa a false si no hay archivo o no se puede cargar,
  * así el botón de música simplemente no aparece.
  */
-export function useAudio({ enabled, src, volume = 0.5, loop = true } = {}) {
+export function useAudio({ enabled, src, volume = 0.5, loop = true, startAt = 0 } = {}) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [available, setAvailable] = useState(Boolean(enabled && src))
@@ -15,12 +15,25 @@ export function useAudio({ enabled, src, volume = 0.5, loop = true } = {}) {
       return undefined
     }
     const el = new Audio(src)
-    el.loop = loop
+    // El `loop` nativo regresa al segundo 0; con `startAt` se repite a mano desde ese punto.
+    el.loop = loop && !startAt
     el.volume = volume
     el.preload = 'auto'
     const onError = () => setAvailable(false)
     const onPlay = () => setPlaying(true)
     const onPause = () => setPlaying(false)
+    const toStart = () => {
+      el.currentTime = startAt
+    }
+    const onEnded = () => {
+      if (!loop) return
+      toStart()
+      el.play().catch(() => {})
+    }
+    if (startAt) {
+      el.addEventListener('loadedmetadata', toStart, { once: true })
+      el.addEventListener('ended', onEnded)
+    }
     el.addEventListener('error', onError)
     el.addEventListener('play', onPlay)
     el.addEventListener('pause', onPause)
@@ -31,9 +44,11 @@ export function useAudio({ enabled, src, volume = 0.5, loop = true } = {}) {
       el.removeEventListener('error', onError)
       el.removeEventListener('play', onPlay)
       el.removeEventListener('pause', onPause)
+      el.removeEventListener('loadedmetadata', toStart)
+      el.removeEventListener('ended', onEnded)
       ref.current = null
     }
-  }, [enabled, src, volume, loop])
+  }, [enabled, src, volume, loop, startAt])
 
   const play = useCallback(() => {
     ref.current?.play().catch(() => {})

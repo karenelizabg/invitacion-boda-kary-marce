@@ -1,0 +1,50 @@
+/*
+ * Marcos polaroid (imágenes en public/images/marco-*.jpg).
+ * Se pone `polaroid polaroid--<forma>` al contenedor y su único hijo (la foto) llena la ventana del marco.
+ * Los porcentajes son la posición de la ventana negra dentro de cada imagen.
+ */
+:where(.polaroid) {
+  position: relative;
+}
+
+.polaroid {
+  background: center / 100% 100% no-repeat;
+}
+
+.polaroid > * {
+  position: absolute;
+  left: var(--win-x);
+  top: var(--win-y);
+  width: var(--win-w);
+  height: var(--win-h);
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.polaroid--cuadrado {
+  aspect-ratio: 431 / 521;
+  background-image: url('/images/marco-cuadrado.jpg');
+  --win-x: 6%;
+  --win-y: 5.3%;
+  --win-w: 87.8%;
+  --win-h: 74.3%;
+}
+
+.polaroid--horizontal {
+  aspect-ratio: 553 / 434;
+  background-image: url('/images/marco-horizontal.jpg');
+  --win-x: 4.6%;
+  --win-y: 7.9%;
+  --win-w: 91.9%;
+  --win-h: 74.1%;
+}
+
+.polaroid--tradicional {
+  aspect-ratio: 464 / 732;
+  background-image: url('/images/marco-tradicional.jpg');
+  --win-x: 7%;
+  --win-y: 8.4%;
+  --win-w: 86%;
+  --win-h: 73.2%;
+}
