@@ -29,7 +29,7 @@ export default function Countdown({
   return (
     <Section id="cuenta-regresiva" tone="dark" className="countdown">
       {image && <div className="countdown__bg" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />}
-      <SectionHeading eyebrow={eyebrow} title={title} />
+      <SectionHeading eyebrow={eyebrow} title={title} ornament={false} />
       {time.finished && finishedMessage ? (
         <p className="countdown__done script">{finishedMessage}</p>
       ) : (

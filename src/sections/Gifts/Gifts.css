@@ -1,54 +1,110 @@
-/* Acordeón estilo pestañas: encabezados inclinados y panel beige debajo. */
+/* Tarjeta blanca sobre papel; el botón despliega las opciones en acordeón. */
+
+.section.gifts-section {
+  padding-block: 3.5rem 4rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
+    url('/images/papel.jpg') center top / 100% auto;
+  color: #4a3326;
+}
+
+.gifts-card {
+  position: relative;
+  width: 92%;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
+  text-align: center;
+}
+
+.gifts-card__title {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 9cqi, 2.6rem);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.gifts-card__message {
+  max-width: 20rem;
+  margin: 0.8rem auto 0;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.gifts-card__button {
+  margin-top: 1.4rem;
+  padding: 0.55rem 1.6rem;
+  border: 1px solid #4a3326;
+  border-radius: 999px;
+  background: transparent;
+  color: #4a3326;
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.gifts-card__button:hover {
+  background: #4a3326;
+  color: #fff;
+}
+
+.gifts-card__flowers {
+  position: absolute;
+  right: -8%;
+  bottom: -3rem;
+  width: 30%;
+  pointer-events: none;
+}
 
 .gifts {
-  max-width: 40rem;
-  margin-inline: auto;
+  margin-top: 1.5rem;
+  text-align: left;
 }
 
+.gifts[hidden] {
+  display: none;
+}
+
+/* Acordeón minimalista: solo líneas finas, sin fondos */
 .gift {
-  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(74, 51, 38, 0.18);
 }
 
-/* Encabezado: gris-café; el abierto se vuelve crema, como en la referencia */
+.gift:first-child {
+  border-top: 1px solid rgba(74, 51, 38, 0.18);
+}
+
 .gift__tab {
-  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 0.25rem;
   border: 0;
+  background: transparent;
   cursor: pointer;
   font: inherit;
   text-align: left;
-  color: #fbf8f2;
-  background: #97907c;
-  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
-  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  color: #4a3326;
 }
 
-.gift__tab:hover,
 .gift__tab:focus-visible {
-  background: #a59e88;
-  outline: none;
-}
-
-.gift--open .gift__tab {
-  background: #f1ece2;
-  color: #6f6758;
+  outline: 1px solid #4a3326;
+  outline-offset: -1px;
 }
 
 .gift__icon {
-  color: inherit;
+  color: #8c6851;
   flex-shrink: 0;
 }
 
 .gift__title {
   flex: 1;
-  font-family: var(--f-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
 }
 
 /* Chevron: + cuando está cerrado, − cuando está abierto */
@@ -63,7 +119,7 @@
   content: '';
   position: absolute;
   inset: 50% 0 auto;
-  height: 1.5px;
+  height: 1px;
   background: currentColor;
   transition: transform 0.3s var(--ease);
 }
@@ -76,9 +132,8 @@
 
 /* Panel */
 .gift__panel {
-  padding: 1.5rem 1.5rem 1.75rem;
-  background: #f1ece2;
-  color: #6f6758;
+  padding: 0.25rem 0.5rem 1.25rem;
+  color: #4a3326;
   text-align: center;
   animation: gift-in 0.35s var(--ease);
 }
@@ -89,7 +144,7 @@
 
 .gift__desc {
   font-size: 0.9rem;
-  color: #6f6758;
+  color: #4a3326;
 }
 
 .gift__details {
@@ -100,7 +155,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8c8472;
+  color: #8c6851;
 }
 .gift__details dd {
   margin: 0 0 0.5rem;

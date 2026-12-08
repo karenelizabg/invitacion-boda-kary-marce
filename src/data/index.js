@@ -186,7 +186,7 @@ export const invitation = {
       type: 'gallery',
       enabled: true,
       props: {
-        title: 'Nuestra galería',
+        title: '', // sin título
         placeholders: 6, // cuántos marcos mostrar mientras no hay fotos
         images: [
           { src: img('galeria-01.jpg'), alt: 'Kary y Marce' },
@@ -210,14 +210,16 @@ export const invitation = {
       },
     },
 
-    { type: 'photo', enabled: true, props: { image: img('foto-40.jpg'), ratio: '2 / 3' } },
+    { type: 'photo', enabled: false, props: { image: img('foto-40.jpg'), ratio: '2 / 3' } }, // quitada; poner true para mostrarla
 
     {
       type: 'gifts',
       enabled: true,
       props: {
-        title: 'Mesa de regalos',
-        message: '', // PENDIENTE
+        title: 'Regalos',
+        message: 'Su compañía es lo más importante. Si desean hacernos un obsequio, lo recibiremos con mucho cariño.',
+        buttonLabel: 'Lista de regalos',
+        flowers: '', // PENDIENTE: PNG sin fondo, ej. img('flores-regalos.png')
         options: [
           { icon: 'gift', title: 'Amazon', description: '', url: '' }, // PENDIENTE: enlace
           { icon: 'bank', title: 'Transferencia bancaria', description: '', details: [] }, // details: [{ label: 'Banco', value: '' }]

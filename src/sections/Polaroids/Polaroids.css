@@ -5,8 +5,8 @@
 
 /* Tarjeta con papás y padrinos, cargada a la derecha */
 .polaroids__card {
-  width: 86%;
-  margin: 0 4% 0 auto;
+  width: 76%;
+  margin: 0 0 0 auto; /* pegada a la orilla derecha */
   padding: 3rem 0.5rem 4.5rem;
   /* Textura de papel (papel.jpg) teñida de café */
   background: url('/images/papel.jpg') center / cover, #8c6851;
