@@ -5,8 +5,46 @@ import Button from '@/components/ui/Button'
 import Icon from '@/components/ui/Icon'
 import './Gifts.css'
 
+// El portapapeles moderno solo existe en https o localhost; si no, se copia con un campo temporal.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    const field = document.createElement('textarea')
+    field.value = text
+    field.setAttribute('readonly', '')
+    field.style.position = 'fixed'
+    field.style.opacity = '0'
+    document.body.appendChild(field)
+    field.select()
+    const ok = document.execCommand('copy')
+    field.remove()
+    return ok
+  }
+}
+
+/** Dato con botón para copiarlo; el icono cambia a palomita un momento. */
+function CopyValue({ label, value }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    if (!(await copyText(value))) return
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <button type="button" className="gift__copy" onClick={copy} aria-label={`Copiar ${label}: ${value}`}>
+      <span>{value}</span>
+      <Icon name={copied ? 'check' : 'copy'} size={16} strokeWidth={1.4} />
+      <span className="sr-only" role="status">
+        {copied ? 'Copiado' : ''}
+      </span>
+    </button>
+  )
+}
+
 /** Tarjeta blanca sobre papel; el botón muestra las opciones.
- *  opciones: { icon, title, description, url?, details?: [{ label, value }] }
+ *  opciones: { icon, title, description, url?, details?: [{ label, value, copy? }] }
  *  `flowers` es opcional (PNG sin fondo) y va abajo a la derecha. */
 export default function Gifts({ title, message, buttonLabel = 'Lista de regalos', flowers, options = [] }) {
   const [showList, setShowList] = useState(false)
@@ -54,7 +92,7 @@ export default function Gifts({ title, message, buttonLabel = 'Lista de regalos'
                       {o.details.map((d) => (
                         <div key={d.label}>
                           <dt>{d.label}</dt>
-                          <dd>{d.value}</dd>
+                          <dd>{d.copy ? <CopyValue label={d.label} value={d.value} /> : d.value}</dd>
                         </div>
                       ))}
                     </dl>

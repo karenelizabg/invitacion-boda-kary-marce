@@ -16,6 +16,7 @@
 .datebar__title {
   align-self: center;
   font-size: clamp(1.15rem, 4.8cqi, 1.5rem);
+  font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -61,9 +62,12 @@
 }
 
 .datebar .btn.datebar__button {
-  margin-top: 1.75rem;
-  border-color: #f6efe4;
-  border-radius: 6px;
+  margin-top: 1.5rem;
+  padding: 0.55rem 1.2rem;
+  border-color: rgba(246, 239, 228, 0.5); /* línea tenue */
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
   background: transparent;
   color: #f6efe4;
 }

@@ -51,6 +51,13 @@ const paths = {
   shirt: <path d="M20.4 5.3L16 3a4 4 0 0 1-8 0L3.6 5.3a1 1 0 0 0-.5 1.3l1.5 3a1 1 0 0 0 1.3.5L7 9.7V21h10V9.7l1.1.4a1 1 0 0 0 1.3-.5l1.5-3a1 1 0 0 0-.5-1.3z" />,
   church: <path d="M12 2v5M9.5 4.5h5M5 21V11l7-4 7 4v10M3 21h18M10 21v-5a2 2 0 0 1 4 0v5" />,
   glass: <path d="M8 22h8M12 15v7M5 3h14l-1 7a6 6 0 0 1-12 0z" />,
+  copy: (
+    <>
+      <rect x="9" y="9" width="11" height="12" rx="1.5" />
+      <path d="M5 15V4.5A1.5 1.5 0 0 1 6.5 3H15" />
+    </>
+  ),
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   chevron: <path d="M6 9l6 6 6-6" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
 }

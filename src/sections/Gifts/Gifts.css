@@ -160,6 +160,24 @@
   margin: 0 0 0.5rem;
   word-break: break-all;
 }
+/* Dato que se copia al tocarlo */
+.gift__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gift__copy svg {
+  flex: none;
+  color: #8c6851;
+}
 
 .gift__panel .btn {
   margin-top: 0.75rem;

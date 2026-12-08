@@ -137,7 +137,7 @@ export const invitation = {
     enabled: true, // poner false para quitar el sobre
     title: 'Tienes una invitación especial', // frase arriba del sobre
     hint: 'Toca para abrir',
-    caption: 'Estás invitado', // PROVISIONAL
+    caption: 'Nuestra boda', // texto de la tarjeta, arriba de los nombres
     photo: img('foto-sobre.jpg'), // foto de la pareja que sale del sobre
   },
 
@@ -205,29 +205,6 @@ export const invitation = {
     },
 
     {
-      type: 'rsvp',
-      enabled: true,
-      props: {
-        title: 'Confirma tu asistencia',
-        message: 'para ti. Nos encantaría contar con tu presencia en este día tan especial.', // PROVISIONAL
-        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
-        deadline: '2027-03-01',
-        countryCode: '52',
-        // PENDIENTE: confirmar a quién pertenece cada número.
-        contacts: [
-          { label: 'Kary', number: '3173831808' },
-          { label: 'Marce', number: '3171047139' },
-        ],
-        questions: {
-          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
-          dietary: { enabled: false, label: 'Restricciones alimenticias' },
-          song: { enabled: false, label: 'Canción para bailar' },
-          transport: { enabled: false, label: '¿Necesitas transporte?' },
-        },
-      },
-    },
-
-    {
       type: 'dressCode',
       enabled: true,
       props: {
@@ -252,18 +229,53 @@ export const invitation = {
         buttonLabel: 'Lista de regalos',
         flowers: '', // PENDIENTE: PNG sin fondo, ej. img('flores-regalos.png')
         options: [
-          { icon: 'gift', title: 'Amazon', description: '', url: '' }, // PENDIENTE: enlace
-          { icon: 'bank', title: 'Transferencia bancaria', description: '', details: [] }, // details: [{ label: 'Banco', value: '' }]
-          { icon: 'envelope', title: 'Lluvia de sobres', description: '' },
-          { icon: 'heart', title: 'Baile del billete', description: '' },
+          { icon: 'gift', title: 'Amazon', description: '', url: 'https://www.amazon.com.mx/wedding/share/BodaMarceYKary' },
+          {
+            icon: 'bank',
+            title: 'Transferencia bancaria',
+            description: '',
+            details: [
+              { label: 'Banco', value: 'BBVA' },
+              { label: 'CLABE', value: '012333029743513396', copy: true },
+              { label: 'Nombre', value: 'Karina Lizbeth Gonzalez Santana', copy: true },
+            ],
+          },
+          {
+            icon: 'envelope',
+            title: 'Lluvia de sobres y baile del billete',
+            description: 'También podrás participar en la lluvia de sobres y el baile del billete durante la celebración.',
+          },
         ],
+      },
+    },
+
+    {
+      type: 'rsvp',
+      enabled: true,
+      props: {
+        title: 'Confirma tu asistencia',
+        message: 'para ti. Nos encantaría contar con tu presencia en este día tan especial.', // PROVISIONAL
+        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
+        deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
+        countryCode: '52',
+        // PENDIENTE: confirmar a quién pertenece cada número.
+        contacts: [
+          { label: 'Kary', number: '3173831808' },
+          { label: 'Marce', number: '3171047139' },
+        ],
+        questions: {
+          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
+          dietary: { enabled: false, label: 'Restricciones alimenticias' },
+          song: { enabled: false, label: 'Canción para bailar' },
+          transport: { enabled: false, label: '¿Necesitas transporte?' },
+        },
       },
     },
 
     {
       type: 'closing',
       enabled: true,
-      props: { message: 'Gracias por acompañarnos.', signature: '', photo: img('despedida.jpg') }, // mensaje PROVISIONAL
+      props: { message: 'Gracias por acompañarnos.', photo: img('despedida.jpg') }, // mensaje PROVISIONAL
     },
   ],
 }

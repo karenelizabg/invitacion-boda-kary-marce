@@ -5,7 +5,7 @@ import './Envelope.css'
 
 /**
  * Pantalla inicial con sobre (mismo estilo que la invitación Nardo, en café).
- * Al tocarlo la solapa gira, salen la carta y la foto, y el sobre baja para mostrar la invitación.
+ * Al tocarlo la solapa gira, sale la carta, se asoma la foto y el sobre baja para mostrar la invitación.
  * `onOpen` se llama en el gesto del usuario (ideal para iniciar la música); `onDone` al terminar la animación.
  */
 export default function Envelope({ config, couple, onOpen, onDone }) {
@@ -15,8 +15,8 @@ export default function Envelope({ config, couple, onOpen, onDone }) {
     if (stage !== 'closed') return
     setStage('opening')
     onOpen?.()
-    setTimeout(() => setStage('leaving'), 2900)
-    setTimeout(() => onDone?.(), 4400)
+    setTimeout(() => setStage('leaving'), 4000) // cuánto se queda abierto el sobre
+    setTimeout(() => onDone?.(), 5500) // siempre 1500 después de la línea de arriba
   }
 
   return (
