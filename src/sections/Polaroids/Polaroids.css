@@ -1,0 +1,48 @@
+.polaroids {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 1.25rem 8.5rem;
+  /* Textura de papel teñida de café: sube o baja el color para más o menos intensidad */
+  background: url('/images/papel.jpg') center / 100% auto, #c6a98e;
+  background-blend-mode: multiply;
+}
+
+.polaroids__item {
+  width: 52%;
+  max-width: 17rem;
+}
+
+/* La primera va más arriba que la segunda */
+.polaroids__item:first-child {
+  position: relative;
+  top: -1.5rem;
+}
+
+/* Se enciman un poco, como fotos sobre una mesa */
+.polaroids__item + .polaroids__item {
+  margin-left: -10%;
+}
+
+.polaroids__frame {
+  margin: 0;
+  padding: 0.6rem 0.6rem 2.4rem;
+  background: #fbf9f5;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  transform: rotate(-4deg);
+}
+
+.polaroids__item:nth-child(even) {
+  position: relative;
+  top: 3.5rem;
+}
+
+.polaroids__item:nth-child(even) .polaroids__frame {
+  transform: rotate(4deg);
+}
+
+.polaroids__frame .photo {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}

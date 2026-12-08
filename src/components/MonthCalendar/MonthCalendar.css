@@ -1,0 +1,56 @@
+.calendar {
+  width: min(100%, 21rem);
+  margin-inline: auto;
+  padding: 1.6rem 1.2rem 1.4rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.calendar__month {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 0.35rem;
+  text-align: center;
+}
+
+.calendar__weekday {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--c-muted);
+  padding-bottom: 0.3rem;
+}
+
+.calendar__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.calendar__day.is-selected {
+  position: relative;
+  color: var(--c-on-primary);
+  font-weight: 600;
+  z-index: 0;
+}
+
+/* Círculo detrás del día de la boda */
+.calendar__day.is-selected::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--c-primary);
+}

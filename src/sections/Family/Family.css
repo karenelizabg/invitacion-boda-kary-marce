@@ -1,0 +1,54 @@
+/* Tarjeta clara con extremos en curva (óvalo arriba y abajo) sobre fondo café */
+.family-section.section {
+  padding-block: 2.5rem;
+  background: #6b4f3a url('/images/cafe.jpg') center / cover;
+}
+
+.family-section .container {
+  width: 92%;
+  /* El aire arriba y abajo evita que el texto toque la curva */
+  padding: 28cqi 1rem;
+  background: #f4f3f0;
+  color: #1f1c19;
+  /* radio horizontal (mitad de la tarjeta) / radio vertical (qué tan alta es la curva) */
+  border-radius: 46cqi / 40cqi;
+}
+
+.family {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  text-align: center;
+}
+
+.family__intro {
+  max-width: 24rem;
+  font-family: var(--f-message);
+  font-size: clamp(0.95rem, 3.8cqi, 1.2rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+.family__title {
+  margin-bottom: 0.9rem;
+  font-family: var(--f-message);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a3326; /* café oscuro */
+}
+
+.family__person {
+  font-family: var(--f-script);
+  font-size: clamp(1.45rem, 5.8cqi, 1.8rem);
+  line-height: 1.15;
+}
+
+/* Aire extra antes de la frase de los padrinos */
+.family__group + .family__intro {
+  margin-top: 1.8rem;
+}

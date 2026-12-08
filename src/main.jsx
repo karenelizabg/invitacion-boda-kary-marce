@@ -1,0 +1,15 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { invitation } from '@/data'
+import { applyTheme } from '@/styles/theme'
+import App from './App'
+import '@/styles/global.css'
+
+// El tema se aplica antes del primer render para evitar parpadeos de color.
+applyTheme(invitation.theme, invitation.meta)
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

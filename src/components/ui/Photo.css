@@ -1,0 +1,35 @@
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--c-bg-alt);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+button.photo {
+  cursor: zoom-in;
+}
+button.photo:hover img {
+  transform: scale(1.04);
+}
+
+.photo--empty {
+  display: grid;
+  place-items: center;
+  color: var(--c-accent);
+  border: 1px solid var(--c-line);
+  background:
+    linear-gradient(135deg, transparent 49.5%, var(--c-line) 50%, transparent 50.5%) 0 0 / 100% 100%,
+    var(--c-bg-alt);
+  background-blend-mode: normal;
+}

@@ -1,0 +1,10 @@
+.banner {
+  background: var(--c-bg);
+}
+
+/* De orilla a orilla, sin marco ni esquinas redondeadas */
+.banner .banner__photo {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}

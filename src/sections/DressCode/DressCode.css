@@ -1,0 +1,55 @@
+.dress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.dress__code {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: clamp(1.1rem, 4vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+
+.dress__note {
+  max-width: 26rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  line-height: 2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.dress__colors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.dress__colors li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.dress__swatch {
+  width: 6.5rem;
+  height: 6.5rem;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(35, 50, 74, 0.15));
+}

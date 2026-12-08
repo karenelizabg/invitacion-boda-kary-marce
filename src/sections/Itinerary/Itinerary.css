@@ -1,0 +1,68 @@
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 24rem;
+}
+
+/* Hilo vertical que une los momentos */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 1px;
+  background: var(--c-accent);
+  opacity: 0.6;
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 1.6rem;
+}
+
+.timeline__icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--c-accent);
+  border-radius: 50%;
+  background: var(--c-bg-alt);
+  color: var(--c-primary);
+  margin-bottom: 0.9rem;
+}
+
+.timeline__time {
+  font-family: var(--f-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  background: var(--c-bg-alt);
+  padding-inline: 0.5rem;
+}
+
+.timeline__title {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  font-family: var(--f-body);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  background: var(--c-bg-alt);
+  padding-inline: 0.5rem;
+}
+
+.timeline__desc {
+  margin-top: 0.3rem;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  background: var(--c-bg-alt);
+  padding-inline: 0.5rem;
+}

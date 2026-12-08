@@ -1,0 +1,14 @@
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: var(--c-accent);
+}
+
+.ornament span {
+  width: clamp(2.5rem, 12vw, 4.5rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}

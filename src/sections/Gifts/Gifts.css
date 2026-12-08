@@ -1,0 +1,120 @@
+/* Acordeón estilo pestañas: encabezados inclinados y panel beige debajo. */
+
+.gifts {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.gift {
+  margin-bottom: 0.5rem;
+}
+
+/* Encabezado: gris-café; el abierto se vuelve crema, como en la referencia */
+.gift__tab {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: #fbf8f2;
+  background: #97907c;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.gift__tab:hover,
+.gift__tab:focus-visible {
+  background: #a59e88;
+  outline: none;
+}
+
+.gift--open .gift__tab {
+  background: #f1ece2;
+  color: #6f6758;
+}
+
+.gift__icon {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.gift__title {
+  flex: 1;
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Chevron: + cuando está cerrado, − cuando está abierto */
+.gift__chevron {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  flex-shrink: 0;
+}
+.gift__chevron::before,
+.gift__chevron::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+.gift__chevron::after {
+  transform: rotate(90deg);
+}
+.gift--open .gift__chevron::after {
+  transform: rotate(0deg);
+}
+
+/* Panel */
+.gift__panel {
+  padding: 1.5rem 1.5rem 1.75rem;
+  background: #f1ece2;
+  color: #6f6758;
+  text-align: center;
+  animation: gift-in 0.35s var(--ease);
+}
+
+.gift__panel[hidden] {
+  display: none;
+}
+
+.gift__desc {
+  font-size: 0.9rem;
+  color: #6f6758;
+}
+
+.gift__details {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+.gift__details dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c8472;
+}
+.gift__details dd {
+  margin: 0 0 0.5rem;
+  word-break: break-all;
+}
+
+.gift__panel .btn {
+  margin-top: 0.75rem;
+  padding-inline: 1.2rem;
+}
+
+@keyframes gift-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

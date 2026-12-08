@@ -1,0 +1,22 @@
+.section {
+  padding-block: var(--space-section);
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+.section--alt {
+  background: var(--c-bg-alt);
+}
+
+.section--dark {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+/* Papel arrugado: textura generada en SVG, sin archivos de imagen */
+.section.paper {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='3'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23p)' opacity='.22'/%3E%3C/svg%3E"),
+    #f4f3f0;
+  color: #1f1c19;
+}

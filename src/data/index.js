@@ -1,0 +1,257 @@
+/**
+ * ============================================================================
+ *  CONFIGURACIÓN CENTRAL DE LA INVITACIÓN
+ * ============================================================================
+ *  Para crear una invitación nueva basta con editar ESTE archivo
+ *  (y colocar fotos en /public/images y música en /public/audio).
+ *
+ *  Orden del archivo:
+ *    1. meta        → título y descripción de la página
+ *    2. couple      → novios, mensaje de bienvenida
+ *    3. event       → fecha, zona horaria, idioma
+ *    4. venues      → ceremonia y recepción (hora, lugar, Google Maps)
+ *    5. family      → padres y padrinos
+ *    6. music       → música de fondo
+ *    7. theme       → colores, tipografías y detalles visuales
+ *    8. envelope    → sobre de apertura
+ *    9. sections    → qué secciones se muestran y en qué orden (+ sus textos)
+ *
+ *  Los textos marcados con "PROVISIONAL" son de arranque: reemplázalos por los definitivos.
+ *  Los datos marcados con "PENDIENTE" aún no se tienen del formulario del cliente.
+ * ============================================================================
+ */
+import { img, audio } from '@/utils/assets'
+
+export const invitation = {
+  /* 1 ─ META ─────────────────────────────────────────────────────────────── */
+  meta: {
+    lang: 'es-MX',
+    title: 'Kary & Marce · Nuestra boda',
+    description: 'Estás invitado a la boda de Kary & Marce.', // PROVISIONAL
+  },
+
+  /* 2 ─ NOVIOS ───────────────────────────────────────────────────────────── */
+  couple: {
+    displayNames: 'Kary & Marce',
+    separator: '&',
+    monogram: 'K & M', // se muestra en el sello del sobre
+    partners: [
+      { name: 'Kary', fullName: '', photo: img('') }, // PENDIENTE: nombre completo y foto
+      { name: 'Marce', fullName: '', photo: img('') },
+    ],
+    welcome:
+      'Un amor que ha crecido con los años y un sueño que hoy se hace realidad. Con la bendición de Dios, hemos decidido unir nuestras vidas para siempre. Nos llena de alegría compartir este momento tan especial con ustedes.',
+  },
+
+  /* 3 ─ EVENTO ───────────────────────────────────────────────────────────── */
+  event: {
+    date: '2027-04-10', // AAAA-MM-DD
+    utcOffset: '-06:00', // CDMX / Jalisco
+    locale: 'es-MX',
+    weekStartsOn: 0, // 0 = domingo, 1 = lunes (para el calendario)
+  },
+
+  /* 4 ─ LUGARES ──────────────────────────────────────────────────────────── */
+  // Si `mapsUrl` está vacío, el botón abre una búsqueda en Google Maps con nombre + dirección.
+  venues: {
+    ceremony: {
+      label: 'Ceremonia',
+      icon: 'church',
+      time: '17:00',
+      name: 'Catedral de Autlán',
+      photo: img('lugar-ceremonia.jpg'),
+      address: 'Calle Hidalgo 74, Autlán',
+      mapsUrl: '', // PENDIENTE: enlace de Google Maps
+    },
+    reception: {
+      label: 'Recepción',
+      icon: 'glass',
+      time: '19:00',
+      name: 'Rancho El Volado',
+      photo: img('lugar-recepcion.jpg'),
+      address: 'Revolución 555, Autlán',
+      mapsUrl: '', // PENDIENTE
+    },
+  },
+
+  /* 5 ─ FAMILIA ──────────────────────────────────────────────────────────── */
+  // Cada grupo es un bloque. Agrega, quita o reordena libremente.
+  family: {
+    groups: [
+      { intro: 'Con la bendición de nuestros padres', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
+      { title: 'Padres del novio', people: ['José Antonio Torres Padilla', 'Isabel Salazar Alvalos'] },
+      { intro: 'Y el acompañamiento de nuestros padrinos', title: 'Padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
+    ],
+  },
+
+  /* 6 ─ MÚSICA ───────────────────────────────────────────────────────────── */
+  music: {
+    enabled: true,
+    src: audio('marry-you.mp3'), // PENDIENTE: colocar el archivo en /public/audio
+    title: 'Marry You',
+    artist: 'Bruno Mars',
+    volume: 0.5,
+  },
+
+  /* 7 ─ TEMA ─────────────────────────────────────────────────────────────── */
+  theme: {
+    // Paleta: arena y azul.
+    colors: {
+      bg: '#F7F1E7', // fondo principal (arena clara)
+      bgAlt: '#EDE2D0', // fondo alterno (arena)
+      surface: '#FBF8F2', // tarjetas
+      text: '#23324A',
+      muted: '#5F6B7C',
+      primary: '#2F4A6D', // azul profundo (secciones oscuras, botones)
+      onPrimary: '#F7F1E7',
+      secondary: '#A9BFD4', // azul suave
+      accent: '#C9A978', // arena dorada (detalles)
+      line: 'rgba(35, 50, 74, 0.16)',
+    },
+    fonts: {
+      script: '"Pinyon Script", cursive', // nombres, letra cursiva
+      names: '"Pinyon Script", cursive', // nombres de la pareja
+      amp: '"Parisienne", cursive', // solo el "&" entre los nombres // nombres de la pareja
+      message: '"Lora", Georgia, serif', // mensaje de bienvenida
+      highlight: '"Great Vibes", cursive', // "Nuestra Boda"
+      venue: '"Forum", serif', // ubicaciones
+      display: '"Cormorant Garamond", Georgia, serif', // títulos y números grandes
+      body: '"Jost", system-ui, sans-serif', // texto
+    },
+    googleFonts:
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&display=swap',
+    details: {
+      radius: '2px', // esquinas de tarjetas y botones
+    },
+  },
+
+  /* 8 ─ SOBRE ────────────────────────────────────────────────────────────── */
+  envelope: {
+    enabled: false, // desactivado por el momento; poner true para volver a mostrar el sobre
+    hint: 'Toca para abrir',
+    caption: 'Estás invitado', // PROVISIONAL
+    photo: img(''), // PENDIENTE: foto de la pareja que sale del sobre (si no hay, se muestra un marco)
+    message: 'Con alegría, nos casamos. Acompáñanos en nuestro día.', // PROVISIONAL: mensaje de la tarjeta
+  },
+
+  /* 9 ─ SECCIONES ────────────────────────────────────────────────────────── */
+  // El orden de este arreglo es el orden de la invitación.
+  // `enabled: false` oculta una sección. `type` elige el componente (ver src/sections/index.js).
+  sections: [
+    { type: 'hero', enabled: true, props: { eyebrow: 'Nos casamos', image: img('hero.jpg'), imageShiftX: 20, showDate: true, showGuide: false } },
+
+    {
+      type: 'couple',
+      enabled: true,
+      props: {
+        greeting: 'Queridos familiares y amigos',
+        highlight: 'Nuestra boda',
+        showSaveDate: true,
+        showHeadingYear: false,
+        showBigDate: false, // fecha grande quitada; poner true para mostrarla
+        showCalendar: true, // calendario nuevo; poner false para ocultarlo
+        calendarOptions: { hideFirstWeek: true, hideFrom: 12 }, // oculta la primera semana y los días 12 en adelante
+      },
+    },
+
+    { type: 'saveDate', enabled: false, props: { showHeadingYear: false } }, // ahora va dentro de la bienvenida (showSaveDate)
+
+    { type: 'photo', enabled: true, props: { image: img('foto-banner.jpg'), ratio: '2 / 3' } },
+
+    { type: 'family', enabled: true, props: {} }, // padres y padrinos
+
+    {
+      type: 'polaroids',
+      enabled: true,
+      props: { images: [{ src: img('polaroid-1.jpg') }, { src: img('polaroid-2.jpg') }] },
+    },
+
+    {
+      type: 'countdown',
+      enabled: true,
+      props: {
+        title: 'Falta muy poco',
+        showCalendar: false,
+        finishedMessage: '¡Hoy es el gran día!',
+        image: img('foto-40.jpg'), // foto de fondo
+      },
+    },
+
+    { type: 'itinerary', enabled: false, props: { title: 'Itinerario', items: [] } }, // quitado; poner true para mostrarlo // items extra: { time, title, description, icon }
+
+    { type: 'locations', enabled: true, props: { title: 'Ubicación', buttonLabel: 'Ver en Google Maps' } },
+
+    {
+      type: 'gallery',
+      enabled: true,
+      props: {
+        title: 'Nuestra galería',
+        placeholders: 6, // cuántos marcos mostrar mientras no hay fotos
+        images: [
+          { src: img('galeria-01.jpg'), alt: 'Kary y Marce' },
+          { src: img('galeria-02.jpg'), alt: 'Kary y Marce' },
+          { src: img('galeria-05.jpg'), alt: 'Kary y Marce', wide: true }, // horizontal, ocupa las dos columnas
+        ],
+      },
+    },
+
+    {
+      type: 'dressCode',
+      enabled: true,
+      props: {
+        title: 'Dress code',
+        code: 'Formal', // PENDIENTE: confirmar (ej. "Formal", "Etiqueta")
+        note: 'Los siguientes colores están reservados para la novia y sus damas. ¡Muchas gracias!',
+        avoidColors: [
+          { name: 'Azul neblina', hex: '#B9C6D6' }, // hex aproximado: ajustar al tono real
+          { name: 'Blanco', hex: '#FFFFFF' },
+        ],
+      },
+    },
+
+    { type: 'photo', enabled: true, props: { image: img('foto-40.jpg'), ratio: '2 / 3' } },
+
+    {
+      type: 'gifts',
+      enabled: true,
+      props: {
+        title: 'Mesa de regalos',
+        message: '', // PENDIENTE
+        options: [
+          { icon: 'gift', title: 'Amazon', description: '', url: '' }, // PENDIENTE: enlace
+          { icon: 'bank', title: 'Transferencia bancaria', description: '', details: [] }, // details: [{ label: 'Banco', value: '' }]
+          { icon: 'envelope', title: 'Lluvia de sobres', description: '' },
+          { icon: 'heart', title: 'Baile del billete', description: '' },
+        ],
+      },
+    },
+
+    {
+      type: 'rsvp',
+      enabled: true,
+      props: {
+        title: 'Confirma tu asistencia',
+        message: 'Será un honor contar contigo.', // PROVISIONAL
+        deadline: '2027-03-01',
+        countryCode: '52',
+        // PENDIENTE: confirmar a quién pertenece cada número.
+        contacts: [
+          { label: 'Kary', number: '3173831808' },
+          { label: 'Marce', number: '3171047139' },
+        ],
+        questions: {
+          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
+          dietary: { enabled: false, label: 'Restricciones alimenticias' },
+          song: { enabled: false, label: 'Canción para bailar' },
+          transport: { enabled: false, label: '¿Necesitas transporte?' },
+        },
+      },
+    },
+
+    {
+      type: 'closing',
+      enabled: true,
+      props: { message: 'Gracias por acompañarnos.', signature: '', photo: img('') }, // PROVISIONAL
+    },
+  ],
+}

@@ -1,0 +1,149 @@
+/* Estilos globales. Los colores/tipografías llegan como variables desde src/data/index.js (ver theme.js).
+   Los valores de abajo son solo respaldos mientras carga el tema. */
+
+:root {
+  --c-bg: #f7f1e7;
+  --c-bg-alt: #ede2d0;
+  --c-surface: #fbf8f2;
+  --c-text: #23324a;
+  --c-muted: #5f6b7c;
+  --c-primary: #2f4a6d;
+  --c-on-primary: #f7f1e7;
+  --c-secondary: #a9bfd4;
+  --c-accent: #c9a978;
+  --c-line: rgba(35, 50, 74, 0.16);
+
+  --f-script: 'Pinyon Script', cursive;
+  --f-names: 'Pinyon Script', cursive;
+  --f-amp: 'Parisienne', cursive;
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-message: 'Lora', Georgia, serif;
+  --f-highlight: 'Great Vibes', cursive;
+  --f-body: 'Jost', system-ui, sans-serif;
+
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --space-section: clamp(4.5rem, 12vw, 8rem);
+  --container: 68rem;
+  /* Ancho de la invitación: columna tipo celular; en escritorio el resto de la pantalla es un color sólido */
+  --column: min(100vw, 540px);
+  --outer: #d8d3ca; /* beige grisáceo del relleno lateral */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--outer);
+  color: var(--c-text);
+  font-family: var(--f-body);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Columna central de ancho de celular: el contenido vive aquí */
+#root {
+  position: relative;
+  width: var(--column);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--c-bg);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.25);
+  container-type: inline-size;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.script {
+  font-family: var(--f-script);
+  font-weight: 400;
+}
+
+/* El "&" de los nombres lleva su propia tipografía */
+.script .amp {
+  font-family: var(--f-amp);
+  font-weight: 400;
+  font-size: 0.7em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
