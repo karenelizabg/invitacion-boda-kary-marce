@@ -78,9 +78,9 @@ export const invitation = {
   // Cada grupo es un bloque. Agrega, quita o reordena libremente.
   family: {
     groups: [
-      { intro: 'Con la bendición de nuestros padres', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
+      { intro: 'Con el amor de nuestras familias', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
       { title: 'Padres del novio', people: ['José Antonio Torres Padilla', 'Isabel Salazar Alvalos'] },
-      { intro: 'Y el acompañamiento de nuestros padrinos', title: 'Padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
+      { intro: 'Y nuestros padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
     ],
   },
 
@@ -152,7 +152,8 @@ export const invitation = {
       enabled: true,
       props: {
         greeting: 'Queridos familiares\ny amigos', // \n marca el salto de línea
-        image: img('bienvenida.jpg'), // foto antes de la fecha
+        showDateLines: true, // fecha entre líneas, antes de la foto
+        image: img('bienvenida.jpg'),
         showSaveDate: false, // el calendario ahora es su propia sección (calendar)
         showHeadingYear: true,
         showBigDate: false, // fecha grande quitada; poner true para mostrarla

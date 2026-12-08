@@ -12,14 +12,14 @@ export default function FamilyList({ groups }) {
       {groups
         .filter((g) => g.people?.length)
         .map((g) => (
-          <Fragment key={g.title}>
+          <Fragment key={g.title || g.intro}>
             {g.intro && (
               <Reveal as="h2" className="family__intro">
                 {g.intro}
               </Reveal>
             )}
             <Reveal className="family__group">
-              <h3 className="family__title">{g.title}</h3>
+              {g.title && <h3 className="family__title">{g.title}</h3>}
               {g.people.map((name) => (
                 <p key={name} className="family__person">
                   {name}

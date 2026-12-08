@@ -1,5 +1,10 @@
 /* Foto de fondo con velo oscuro detrás de los números */
 .section.countdown {
+  /* Ocupa todo el alto de la pantalla, con el contenido centrado */
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
   background: #5a3e2b; /* café, igual que el calendario */
 }
 

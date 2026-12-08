@@ -3,7 +3,24 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import Reveal from '@/components/ui/Reveal'
 import Photo from '@/components/ui/Photo'
 import { SaveDateBlock } from '@/sections/SaveDate/SaveDate'
+import { dateParts } from '@/utils/date'
 import './CoupleIntro.css'
+
+/** Fecha entre líneas: mes arriba, día grande al centro y, a los lados, día de la semana y año. */
+function DateLines({ data }) {
+  const d = dateParts(data.event)
+  return (
+    <Reveal className="datelines">
+      <p className="sr-only">{d.long}</p>
+      <div className="datelines__grid" aria-hidden="true">
+        <span className="datelines__month">{d.monthName}</span>
+        <span className="datelines__side datelines__side--left">{d.weekday}</span>
+        <span className="datelines__day">{Number(d.day)}</span>
+        <span className="datelines__side datelines__side--right">{d.year}</span>
+      </div>
+    </Reveal>
+  )
+}
 
 /** Mensaje de bienvenida (con remate en cursiva) + fecha y calendario opcionales + presentación opcional de los novios (fotos). */
 export default function CoupleIntro({
@@ -20,6 +37,7 @@ export default function CoupleIntro({
   showCalendar = true,
   calendarOptions,
   showPhotos = false,
+  showDateLines = false,
 }) {
   const { welcome, partners } = data.couple
   return (
@@ -41,6 +59,7 @@ export default function CoupleIntro({
             {highlight}
           </Reveal>
         )}
+        {showDateLines && <DateLines data={data} />}
         {image && (
           <Reveal className="intro__photo polaroid polaroid--cuadrado">
             <Photo src={image} alt={data.couple.displayNames} ratio="1 / 1" />

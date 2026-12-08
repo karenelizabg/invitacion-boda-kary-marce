@@ -3,14 +3,18 @@
   background: var(--c-bg);
 }
 
-/* Tarjeta con papás y padrinos, centrada */
+/* Tarjeta con papás y padrinos, delgada y un poco cargada a la derecha */
 .polaroids__card {
-  width: 82%;
-  margin: 0 auto;
+  width: 72%;
+  margin: 0 8% 0 auto;
   padding: 3rem 0.5rem 4.5rem;
-  /* Textura de papel (papel.jpg) teñida de café */
-  background: url('/images/papel.jpg') center / cover, #8c6851;
-  background-blend-mode: multiply;
+  /* Textura de papel (papel.jpg) teñida de café. El velo del mismo tono la suaviza:
+     subir su opacidad (0.6) = menos textura. */
+  background:
+    linear-gradient(rgb(128 90 66 / 0.6), rgb(128 90 66 / 0.6)),
+    url('/images/papel.jpg') center / cover,
+    #8c6851;
+  background-blend-mode: normal, multiply, normal;
   color: #f8f3ea;
   box-shadow: 0 10px 24px rgba(74, 51, 38, 0.25);
 }
@@ -20,6 +24,7 @@
 }
 
 .polaroids__card .family__intro {
+  font-family: var(--f-venue); /* Forum */
   font-size: min(3.9cqi, 1.15rem);
   letter-spacing: 0.04em;
 }
@@ -30,12 +35,14 @@
 
 .polaroids__card .family__title {
   margin-bottom: 0.4rem;
-  font-size: 0.72rem;
+  font-family: var(--f-venue);
+  font-size: 0.85rem;
+  font-weight: 400; /* Forum solo tiene este grosor */
   color: #f1dfc4;
 }
 
 .polaroids__card .family__person {
-  font-size: min(5.6cqi, 1.7rem);
+  font-size: min(5.2cqi, 1.55rem);
 }
 
 /* Las fotos van en zigzag y se enciman: izquierda, derecha, izquierda… */
@@ -50,7 +57,7 @@
 }
 
 .polaroids__item ~ .polaroids__item {
-  margin-top: calc(-2rem - 30px);
+  margin-top: calc(-2rem - 60px);
 }
 
 .polaroids__item:nth-of-type(odd) {

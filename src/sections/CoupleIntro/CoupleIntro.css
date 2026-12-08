@@ -56,6 +56,60 @@
   color: #5a3e2b;
 }
 
+/* Fecha entre líneas */
+.datelines {
+  margin: 2.5rem 0 0;
+  font-family: var(--f-display);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #5a3e2b;
+}
+
+.datelines__grid {
+  display: grid;
+  grid-template-columns: 6.3rem auto 6.3rem; /* el 6.3rem es el largo de las líneas */
+  justify-content: center;
+  column-gap: 1rem;
+}
+
+.datelines__month,
+.datelines__day {
+  grid-column: 2;
+  text-align: center;
+}
+
+.datelines__month {
+  grid-row: 1;
+  /* el margen compensa el espacio que deja el interletrado a la derecha */
+  margin-right: -0.25em;
+  font-size: 1.3rem;
+  letter-spacing: 0.25em;
+}
+
+.datelines__day {
+  grid-row: 2;
+  padding-top: 0.45rem;
+  font-size: 4.7rem;
+}
+
+.datelines__side {
+  grid-row: 2;
+  align-self: center;
+  padding-block: 0.7rem;
+  border-block: 1px solid currentColor;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.datelines__side--left {
+  grid-column: 1;
+}
+
+.datelines__side--right {
+  grid-column: 3;
+}
+
 /* Foto antes de la fecha, en polaroid cuadrada (marco en Polaroid.css) */
 .intro__photo {
   max-width: 22rem;

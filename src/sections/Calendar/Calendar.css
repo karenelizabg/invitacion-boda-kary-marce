@@ -1,9 +1,4 @@
 .section.datebar {
-  /* Ocupa todo el alto de la pantalla, con el calendario centrado */
-  display: grid;
-  align-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
   padding-block: 3rem;
   background: #5a3e2b; /* café medio */
   color: #f6efe4;
