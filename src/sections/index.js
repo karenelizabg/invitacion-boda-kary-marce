@@ -2,6 +2,7 @@
 // Para crear una sección nueva: crea su carpeta, expórtala aquí y úsala en `sections` del archivo central.
 import Hero from './Hero/Hero'
 import CoupleIntro from './CoupleIntro/CoupleIntro'
+import Calendar from './Calendar/Calendar'
 import SaveDate from './SaveDate/SaveDate'
 import PhotoBanner from './PhotoBanner/PhotoBanner'
 import Polaroids from './Polaroids/Polaroids'
@@ -18,6 +19,7 @@ import Closing from './Closing/Closing'
 export const sectionRegistry = {
   hero: Hero,
   couple: CoupleIntro,
+  calendar: Calendar,
   saveDate: SaveDate,
   photo: PhotoBanner,
   polaroids: Polaroids,

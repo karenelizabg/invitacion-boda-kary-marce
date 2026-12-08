@@ -51,7 +51,7 @@ export default function Rsvp({
   const href = contact && form.name.trim() ? whatsappLink(contact.number, countryCode, buildMessage()) : undefined
 
   return (
-    <Section id="confirmacion" tone="dark">
+    <Section id="confirmacion" tone="light">
       <SectionHeading
         eyebrow={eyebrow}
         title={title}

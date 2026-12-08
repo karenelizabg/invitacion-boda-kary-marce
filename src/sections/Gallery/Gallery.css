@@ -1,9 +1,5 @@
 /* Galería tipo polaroid: 2 columnas escalonadas, marcos blancos y sello de cera. */
 
-.section.gallery-section {
-  background: #e8dcc8; /* fondo beige */
-}
-
 .gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -1,0 +1,81 @@
+.section.datebar {
+  padding-block: 3rem;
+  background: #5a3e2b; /* café medio */
+  color: #f6efe4;
+  text-align: center;
+}
+
+.datebar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  max-width: 23rem;
+  margin-inline: auto;
+  font-family: var(--f-display);
+}
+
+.datebar__title {
+  align-self: center;
+  font-size: clamp(1.15rem, 4.8cqi, 1.5rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.datebar__day {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  font-size: 1.25rem;
+}
+
+/* Corazón de línea fina alrededor del día de la boda */
+.datebar__heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  translate: -50% -50%;
+  rotate: -8deg;
+  z-index: -1;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.45;
+  overflow: visible;
+}
+
+.datebar__heart path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.datebar__reveal.is-visible .datebar__heart path {
+  animation: datebar-heart 1.1s var(--ease) 0.4s forwards;
+}
+
+@keyframes datebar-heart {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.datebar .btn.datebar__button {
+  margin-top: 1.75rem;
+  border-color: #f6efe4;
+  border-radius: 6px;
+  background: #f6efe4;
+  color: #2e1d14;
+}
+
+.datebar .btn.datebar__button:hover {
+  background: transparent;
+  color: #f6efe4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datebar__reveal.is-visible .datebar__heart path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

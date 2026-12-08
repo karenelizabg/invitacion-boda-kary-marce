@@ -40,7 +40,7 @@ export const invitation = {
       { name: 'Marce', fullName: '', photo: img('') },
     ],
     welcome:
-      'Un amor que ha crecido con los años y un sueño que hoy se hace realidad. Con la bendición de Dios, hemos decidido unir nuestras vidas para siempre. Nos llena de alegría compartir este momento tan especial con ustedes.',
+      'Un amor que ha crecido con los años y un sueño que hoy se hace realidad. Con la bendición de Dios, hemos decidido unir nuestras vidas para siempre.\nNos llena de alegría compartir este momento tan especial con ustedes.',
   },
 
   /* 3 ─ EVENTO ───────────────────────────────────────────────────────────── */
@@ -97,7 +97,7 @@ export const invitation = {
   theme: {
     // Paleta: arena y azul.
     colors: {
-      bg: '#F7F1E7', // fondo principal (arena clara)
+      bg: '#F2EADD', // fondo de todas las secciones (beige claro)
       bgAlt: '#EDE2D0', // fondo alterno (arena)
       surface: '#FBF8F2', // tarjetas
       text: '#23324A',
@@ -145,25 +145,26 @@ export const invitation = {
       enabled: true,
       props: {
         greeting: 'Queridos familiares y amigos',
-        highlight: 'Nuestra boda',
-        showSaveDate: true,
-        showHeadingYear: false,
+        image: img('bienvenida.jpg'), // foto antes de la fecha
+        showSaveDate: false, // el calendario ahora es su propia sección (calendar)
+        showHeadingYear: true,
         showBigDate: false, // fecha grande quitada; poner true para mostrarla
         showCalendar: true, // calendario nuevo; poner false para ocultarlo
-        calendarOptions: { hideFirstWeek: true, hideFrom: 12 }, // oculta la primera semana y los días 12 en adelante
       },
     },
+
+    { type: 'calendar', enabled: true, props: { buttonLabel: 'Agregar al calendario' } }, // franja café con el calendario
 
     { type: 'saveDate', enabled: false, props: { showHeadingYear: false } }, // ahora va dentro de la bienvenida (showSaveDate)
 
     { type: 'photo', enabled: true, props: { image: img('foto-banner.jpg'), ratio: '2 / 3' } },
 
-    { type: 'family', enabled: true, props: {} }, // padres y padrinos
+    { type: 'family', enabled: false, props: {} }, // ahora van en la tarjeta del collage (showFamily)
 
     {
       type: 'polaroids',
       enabled: true,
-      props: { images: [{ src: img('polaroid-1.jpg') }, { src: img('polaroid-2.jpg') }] },
+      props: { showFamily: true, images: [{ src: img('polaroid-1.jpg') }, { src: img('polaroid-2.jpg') }] },
     },
 
     {

@@ -19,7 +19,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--c-secondary);
+  color: var(--c-muted);
 }
 
 .field input[type='text'],
@@ -27,10 +27,10 @@
   width: 100%;
   padding: 0.7rem 0;
   border: 0;
-  border-bottom: 1px solid rgba(247, 241, 231, 0.4);
+  border-bottom: 1px solid rgba(35, 50, 74, 0.35);
   border-radius: 0;
   background: transparent;
-  color: var(--c-on-primary);
+  color: inherit;
   font: inherit;
   font-size: 1.05rem;
 }
@@ -74,5 +74,5 @@
 .rsvp__hint {
   text-align: center;
   font-size: 0.82rem;
-  color: var(--c-secondary);
+  color: var(--c-muted);
 }

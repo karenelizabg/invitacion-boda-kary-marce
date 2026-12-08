@@ -77,7 +77,7 @@ export function SaveDateBlock({
 
 export default function SaveDate({ data, title, showHeadingYear = true }) {
   return (
-    <Section id="fecha" tone="light" className="paper save">
+    <Section id="fecha" tone="light" className="save">
       <SaveDateBlock data={data} title={title} showHeadingYear={showHeadingYear} />
     </Section>
   )

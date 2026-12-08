@@ -1,54 +1,16 @@
-/* Foto de fondo con velo crema para que el texto se lea */
-.intro {
-  position: relative;
-  overflow: visible;
-}
-
-/* Fondo beige con un alcatraz de línea dorada (se mezcla con multiply sobre el beige) */
-.intro__bg {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 0;
-  background-color: #6b4f3a; /* café (color de respaldo) */
-  background-image: url('/images/cafe.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
 .intro .container {
-  position: static;
   width: 100%;
   max-width: none;
   padding-inline: 0;
 }
 
-.intro .container > :not(.intro__bg) {
-  position: relative;
-  z-index: 1;
-}
-
-/* Tarjeta crema con bordes ondulados (como la invitación de referencia) */
+/* El contenido va directo sobre el beige */
 .intro__panel {
-  position: relative;
-  z-index: 1;
-  /* Del ancho de la columna de la invitación */
-  width: 100%;
-  /* Altura según el contenido, con aire parejo arriba, abajo y a los lados */
-  padding: clamp(6rem, 18vw, 7.5rem) clamp(2.75rem, 12cqi, 4rem) clamp(8rem, 24vw, 10rem);
-  /* Tarjeta vectorial (nítida a cualquier tamaño), en tres piezas para que el marco no se deforme:
-     remate de arriba, remate de abajo y un tramo recto que se estira según el contenido.
-     Ocupa 94% de la columna; cada remate mide 94cqi * 160/556 = 27.05cqi de alto. */
-  background:
-    url('/images/tarjeta-arriba.svg') center top / 94% auto no-repeat,
-    url('/images/tarjeta-abajo.svg') center bottom / 94% auto no-repeat,
-    url('/images/tarjeta-medio.svg') center / 94% calc(100% - 54.1cqi + 2px) no-repeat;
+  padding-inline: 9cqi;
 }
 
 .intro__greeting {
-  max-width: 22rem;
+  max-width: 13em; /* mantiene "Queridos / familiares y amigos" en cualquier pantalla */
   margin: 0 auto 2rem;
   text-align: center;
   font-family: var(--f-display);
@@ -71,10 +33,11 @@
 }
 
 .intro__text {
-  max-width: 22rem;
-  margin-inline: auto;
+  /* Más ancho que el resto: 90% de la columna, con tope de 28rem */
+  margin-inline: calc(50% - min(45cqi, 14rem));
   text-align: center;
-  text-wrap: balance;
+  text-wrap: pretty; /* las líneas aprovechan todo el ancho */
+  white-space: pre-line; /* respeta los saltos de línea (\n) del mensaje */
   font-family: var(--f-body);
   font-weight: 300;
   font-size: clamp(1rem, 4cqi, 1.12rem);
@@ -93,9 +56,24 @@
   color: #5a3e2b;
 }
 
+/* Foto antes de la fecha, en polaroid cuadrada (marco blanco, más ancho abajo) */
+.intro__photo {
+  max-width: 22rem;
+  margin: 2.5rem auto 0;
+  padding: 0.9rem 0.9rem 3.5rem;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(74, 51, 38, 0.2);
+  rotate: -4deg; /* inclinada a la izquierda (no choca con la animación de entrada) */
+}
+
+.intro__photo .photo img {
+  object-position: 50% 80%; /* encuadre: que se vean completos */
+}
+
 .intro__date {
   margin-top: 2.5rem;
   text-align: center;
+  color: #5a3e2b; /* mismo café que el resto del texto */
 }
 
 .intro__partners {

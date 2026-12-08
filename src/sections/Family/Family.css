@@ -1,7 +1,6 @@
-/* Tarjeta clara con extremos en curva (óvalo arriba y abajo) sobre fondo café */
+/* Tarjeta clara con extremos en curva (óvalo arriba y abajo) sobre el beige */
 .family-section.section {
   padding-block: 2.5rem;
-  background: #6b4f3a url('/images/cafe.jpg') center / cover;
 }
 
 .family-section .container {

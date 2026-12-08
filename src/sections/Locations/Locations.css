@@ -1,6 +1,6 @@
 /* Título, foto polaroid y panel café con borde curvo */
 .places {
-  background: #f6f4f0;
+  background: var(--c-bg);
   text-align: center;
   font-family: var(--f-venue, 'Forum', serif);
   font-weight: 400;
@@ -111,7 +111,7 @@
   color: #4a3326;
 }
 .place:nth-of-type(even) .place__panel::before {
-  background: #f6f4f0;
+  background: var(--c-bg);
 }
 .place:nth-of-type(even) .place__button {
   border-color: #7d5c47;

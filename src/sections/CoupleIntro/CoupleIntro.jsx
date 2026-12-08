@@ -23,9 +23,7 @@ export default function CoupleIntro({
 }) {
   const { welcome, partners } = data.couple
   return (
-    <Section id="bienvenida" tone="light" className="paper intro">
-      <div className="intro__bg" aria-hidden="true" />
-      {/* Marco interior de papel: el contenido va encima del papel, la textura queda como borde */}
+    <Section id="bienvenida" tone="light" className="intro">
       <div className="intro__panel" style={panelImage ? { backgroundImage: `url(${panelImage})` } : undefined}>
         {(title || eyebrow) && <SectionHeading eyebrow={eyebrow} title={title} />}
         {greeting && (
@@ -41,6 +39,11 @@ export default function CoupleIntro({
         {highlight && (
           <Reveal as="h2" delay={150} className="intro__highlight">
             {highlight}
+          </Reveal>
+        )}
+        {image && (
+          <Reveal className="intro__photo">
+            <Photo src={image} alt={data.couple.displayNames} ratio="1 / 1" />
           </Reveal>
         )}
         {showSaveDate && (

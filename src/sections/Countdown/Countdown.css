@@ -1,4 +1,8 @@
 /* Foto de fondo con velo oscuro detrás de los números */
+.section.countdown {
+  background: #5a3e2b; /* café, igual que el calendario */
+}
+
 .countdown {
   position: relative;
   overflow: hidden;
@@ -15,7 +19,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(20, 28, 42, 0.72);
+  background: rgba(66, 44, 30, 0.72);
 }
 
 /* La foto cubre toda la sección (no solo el contenedor) y el contenido queda encima */
@@ -63,7 +67,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--c-secondary);
+  color: #d9c4a9; /* beige cálido */
 }
 
 .countdown__done {

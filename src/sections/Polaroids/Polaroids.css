@@ -1,44 +1,76 @@
 .polaroids {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 6rem 1.25rem 8.5rem;
-  /* Textura de papel teñida de café: sube o baja el color para más o menos intensidad */
-  background: url('/images/papel.jpg') center / 100% auto, #c6a98e;
+  padding: 2rem 0 3rem;
+  background: var(--c-bg);
+}
+
+/* Tarjeta con papás y padrinos, cargada a la derecha */
+.polaroids__card {
+  width: 86%;
+  margin: 0 4% 0 auto;
+  padding: 3rem 0.5rem 4.5rem;
+  /* Textura de papel (papel.jpg) teñida de café */
+  background: url('/images/papel.jpg') center / cover, #8c6851;
   background-blend-mode: multiply;
+  color: #f8f3ea;
+  box-shadow: 0 10px 24px rgba(74, 51, 38, 0.25);
 }
 
+.polaroids__card .family {
+  gap: 1.4rem;
+}
+
+.polaroids__card .family__intro {
+  font-size: min(3.9cqi, 1.15rem);
+  letter-spacing: 0.04em;
+}
+
+.polaroids__card .family__group + .family__intro {
+  margin-top: 0.75rem;
+}
+
+.polaroids__card .family__title {
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  color: #f1dfc4;
+}
+
+.polaroids__card .family__person {
+  font-size: min(5.6cqi, 1.7rem);
+}
+
+/* Las fotos van en zigzag y se enciman: izquierda, derecha, izquierda… */
 .polaroids__item {
-  width: 52%;
-  max-width: 17rem;
-}
-
-/* La primera va más arriba que la segunda */
-.polaroids__item:first-child {
   position: relative;
-  top: -1.5rem;
+  z-index: 1;
+  width: 46%;
 }
 
-/* Se enciman un poco, como fotos sobre una mesa */
-.polaroids__item + .polaroids__item {
-  margin-left: -10%;
+.polaroids__card + .polaroids__item {
+  margin-top: -2.5rem;
+}
+
+.polaroids__item ~ .polaroids__item {
+  margin-top: -2rem;
+}
+
+.polaroids__item:nth-of-type(odd) {
+  margin-left: 44%;
+}
+
+.polaroids__item:nth-of-type(even) {
+  margin-left: 12%;
 }
 
 .polaroids__frame {
   margin: 0;
-  padding: 0.6rem 0.6rem 2.4rem;
+  padding: 0.45rem 0.45rem 1.9rem;
   background: #fbf9f5;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-  transform: rotate(-4deg);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  transform: rotate(5deg);
 }
 
-.polaroids__item:nth-child(even) {
-  position: relative;
-  top: 3.5rem;
-}
-
-.polaroids__item:nth-child(even) .polaroids__frame {
-  transform: rotate(4deg);
+.polaroids__item:nth-of-type(even) .polaroids__frame {
+  transform: rotate(-5deg);
 }
 
 .polaroids__frame .photo {
