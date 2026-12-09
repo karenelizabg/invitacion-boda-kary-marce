@@ -248,7 +248,8 @@ export const invitation = {
       props: {
         title: 'Confirma tu asistencia',
         message: 'especialmente para ti. ¡Nos encantará compartir este día contigo!',
-        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
+        passes: 2, // pases cuando el enlace no trae número (tudominio.com/ a secas)
+        allowedPasses: [1, 2, 3, 4, 5, 6, 9], // por invitado se manda el enlace con su número: tudominio.com/3
         deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
         countryCode: '52',
         // PENDIENTE: confirmar a quién pertenece cada número.

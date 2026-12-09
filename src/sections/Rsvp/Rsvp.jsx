@@ -6,10 +6,18 @@ import { formatDeadline } from '@/utils/date'
 import { whatsappLink } from '@/utils/links'
 import './Rsvp.css'
 
-// Pases de cada invitado: vienen en el enlace (?pases=3). Si no, se usa el valor de la configuración.
-function getPasses(fallback) {
-  const fromLink = Number(new URLSearchParams(window.location.search).get('pases'))
-  return Number.isInteger(fromLink) && fromLink >= 1 && fromLink <= 10 ? fromLink : fallback
+// Pases de cada invitado: vienen en la ruta del enlace (tudominio.com/3 = 3 pases), que solo se acepta si está en
+// `allowedPasses`. También sirve el formato anterior (?pases=3). Si no hay número válido, se usa el valor de la configuración.
+function getPasses(fallback, allowed) {
+  const base = import.meta.env.BASE_URL
+  const path = window.location.pathname
+  const rest = path.startsWith(base) ? path.slice(base.length) : path
+  const fromPath = Number(rest.split('/').filter(Boolean)[0])
+  const fromQuery = Number(new URLSearchParams(window.location.search).get('pases'))
+  const valid = (n) => Number.isInteger(n) && allowed.includes(n)
+  if (valid(fromPath)) return fromPath
+  if (valid(fromQuery)) return fromQuery
+  return fallback
 }
 
 /**
@@ -22,11 +30,12 @@ export default function Rsvp({
   message,
   deadline,
   passes: defaultPasses = 2,
+  allowedPasses = [1, 2, 3, 4, 5, 6, 9],
   countryCode = '52',
   contacts = [],
   questions = {},
 }) {
-  const passes = getPasses(defaultPasses)
+  const passes = getPasses(defaultPasses, allowedPasses)
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({
     name: '',
