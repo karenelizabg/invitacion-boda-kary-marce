@@ -1,12 +1,12 @@
 .polaroids {
   padding: 4.5rem 0 3rem;
-  background: var(--c-bg);
+  /* el fondo de flores está en global.css */
 }
 
 /* Tarjeta con papás y padrinos, delgada y un poco cargada a la derecha */
 .polaroids__card {
-  width: 72%;
-  margin: 0 8% 0 auto;
+  width: 78%;
+  margin: 0 7% 0 auto;
   padding: 3rem 0.5rem 4.5rem;
   /* Textura de papel (papel.jpg) teñida de café. El velo del mismo tono la suaviza:
      subir su opacidad (0.6) = menos textura. */
@@ -17,6 +17,19 @@
   background-blend-mode: normal, multiply, normal;
   color: #f8f3ea;
   box-shadow: 0 10px 24px rgba(74, 51, 38, 0.25);
+}
+
+/* Marco de doble línea blanca, metido hacia adentro */
+.polaroids__card {
+  position: relative;
+}
+
+.polaroids__card::after {
+  content: '';
+  position: absolute;
+  inset: 0.55rem;
+  border: 3px double #fff;
+  pointer-events: none;
 }
 
 .polaroids__card .family {
@@ -42,7 +55,7 @@
 }
 
 .polaroids__card .family__person {
-  font-size: min(5.2cqi, 1.55rem);
+  font-size: min(4.9cqi, 1.5rem);
 }
 
 /* Las fotos van en zigzag y se enciman: izquierda, derecha, izquierda… */

@@ -25,6 +25,10 @@ export function dateParts(event) {
 export function formatTime(time, locale) {
   if (!time) return ''
   const [h, m] = time.split(':').map(Number)
+  // En español se arma a mano: Safari y Chrome no escriben igual el "p.m."
+  if (locale?.startsWith('es')) {
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`
+  }
   return new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC',
     hour: 'numeric',

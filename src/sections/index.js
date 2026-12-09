@@ -5,6 +5,7 @@ import CoupleIntro from './CoupleIntro/CoupleIntro'
 import Calendar from './Calendar/Calendar'
 import SaveDate from './SaveDate/SaveDate'
 import PhotoBanner from './PhotoBanner/PhotoBanner'
+import PhotoPolaroid from './PhotoPolaroid/PhotoPolaroid'
 import Polaroids from './Polaroids/Polaroids'
 import Countdown from './Countdown/Countdown'
 import Itinerary from './Itinerary/Itinerary'
@@ -22,6 +23,7 @@ export const sectionRegistry = {
   calendar: Calendar,
   saveDate: SaveDate,
   photo: PhotoBanner,
+  photoPolaroid: PhotoPolaroid,
   polaroids: Polaroids,
   countdown: Countdown,
   itinerary: Itinerary,

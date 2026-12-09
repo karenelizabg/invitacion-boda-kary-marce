@@ -1,53 +1,53 @@
-/* Tarjeta blanca sobre papel; el botón despliega las opciones en acordeón. */
+/* Tarjeta café cargada a la derecha (pareja de la de Dress code); el botón despliega las opciones en acordeón. */
 
 .section.gifts-section {
-  padding-block: 1.5rem 4rem;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
-    url('/images/papel.jpg') center top / 100% auto;
-  color: #4a3326;
+  padding-block: 0.5rem 4rem;
+  color: #f8f3ea;
 }
 
 .gifts-card {
   position: relative;
-  width: 92%;
-  margin-inline: auto;
-  padding: 2.5rem 1.5rem;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
+  z-index: 2;
+  margin-top: -5rem; /* encimada sobre la tarjeta de Dress code */
+  width: 76%;
+  margin-left: auto;
+  padding: 1.75rem 1rem;
+  background: url('/images/cafe.jpg') center / cover, #54301f;
+  background-blend-mode: luminosity;
+  box-shadow: 0 10px 28px rgba(40, 24, 14, 0.35);
   text-align: center;
 }
 
 .gifts-card__title {
   font-family: var(--f-display);
-  font-size: clamp(2rem, 9cqi, 2.6rem);
+  font-size: clamp(1.5rem, 7cqi, 2rem);
   font-weight: 400;
   text-transform: uppercase;
 }
 
 .gifts-card__message {
   max-width: 20rem;
-  margin: 0.8rem auto 0;
-  font-family: var(--f-display);
-  font-size: 1.15rem;
-  line-height: 1.45;
+  margin: 0.6rem auto 0;
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .gifts-card__button {
-  margin-top: 1.4rem;
-  padding: 0.55rem 1.6rem;
-  border: 1px solid #4a3326;
+  margin-top: 1rem;
+  padding: 0.4rem 1.3rem;
+  border: 1px solid #f8f3ea;
   border-radius: 999px;
   background: transparent;
-  color: #4a3326;
-  font-family: var(--f-display);
-  font-size: 1.1rem;
+  color: #f8f3ea;
+  font-family: var(--f-body);
+  font-size: 0.95rem;
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
 }
 
 .gifts-card__button:hover {
-  background: rgba(74, 51, 38, 0.1);
+  background: rgba(248, 243, 234, 0.12);
 }
 
 .gifts-card__flowers {
@@ -67,13 +67,9 @@
   display: none;
 }
 
-/* Acordeón minimalista: solo líneas finas, sin fondos */
-.gift {
-  border-bottom: 1px solid rgba(74, 51, 38, 0.18);
-}
-
-.gift:first-child {
-  border-top: 1px solid rgba(74, 51, 38, 0.18);
+/* Acordeón minimalista: líneas finas solo entre opciones, sin fondos */
+.gift + .gift {
+  border-top: 1px solid rgba(248, 243, 234, 0.28);
 }
 
 .gift__tab {
@@ -87,16 +83,16 @@
   cursor: pointer;
   font: inherit;
   text-align: left;
-  color: #4a3326;
+  color: inherit;
 }
 
 .gift__tab:focus-visible {
-  outline: 1px solid #4a3326;
+  outline: 1px solid #f8f3ea;
   outline-offset: -1px;
 }
 
 .gift__icon {
-  color: #8c6851;
+  color: #d9bfa3;
   flex-shrink: 0;
 }
 
@@ -132,7 +128,6 @@
 /* Panel */
 .gift__panel {
   padding: 0.25rem 0.5rem 1.25rem;
-  color: #4a3326;
   text-align: center;
   animation: gift-in 0.35s var(--ease);
 }
@@ -143,7 +138,6 @@
 
 .gift__desc {
   font-size: 0.9rem;
-  color: #4a3326;
 }
 
 .gift__details {
@@ -154,11 +148,11 @@
   font-size: 0.66rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8c6851;
+  color: #efe0cc;
 }
 .gift__details dd {
   margin: 0 0 0.5rem;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 /* Dato que se copia al tocarlo */
 .gift__copy {
@@ -176,16 +170,18 @@
 }
 .gift__copy svg {
   flex: none;
-  color: #8c6851;
+  color: #d9bfa3;
 }
 
 .gift__panel .btn {
   margin-top: 0.75rem;
   padding-inline: 1.2rem;
+  border-color: #f8f3ea;
+  color: #f8f3ea;
 }
 .gift__panel .btn:hover {
-  background: rgba(74, 51, 38, 0.1);
-  color: var(--c-primary);
+  background: rgba(248, 243, 234, 0.12);
+  color: #f8f3ea;
 }
 
 @keyframes gift-in {

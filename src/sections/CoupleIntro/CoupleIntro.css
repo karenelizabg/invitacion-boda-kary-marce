@@ -4,7 +4,16 @@
   padding-inline: 0;
 }
 
-/* El contenido va directo sobre el beige */
+/* Fondo de tela clara al 40%: encima va un velo beige del 60% (subirlo = menos textura) */
+.section.intro {
+  overflow: hidden; /* las flores pueden tocar la orilla sin ensanchar la página */
+  background:
+    linear-gradient(rgb(242 234 221 / 0.6), rgb(242 234 221 / 0.6)),
+    url('/images/fondo-bienvenida.jpg') center / cover,
+    var(--c-bg);
+}
+
+/* El contenido va directo sobre el fondo */
 .intro__panel {
   padding-inline: 9cqi;
 }
@@ -111,9 +120,27 @@
 }
 
 /* Foto antes de la fecha, en polaroid cuadrada (marco en Polaroid.css) */
-.intro__photo {
+.intro__frame {
+  position: relative;
+  width: 92%;
   max-width: 22rem;
   margin: 2.5rem auto 0;
+}
+
+/* Alcatraces sobrepuestos en la esquina inferior derecha de la polaroid */
+.intro__flower {
+  position: absolute;
+  right: -1rem;
+  bottom: -1.7rem;
+  width: 48%; /* tamaño de las flores */
+  height: auto;
+  scale: -1 1; /* volteadas en espejo; quitar esta línea para el original */
+  rotate: 18deg; /* giro hacia la derecha */
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(74, 51, 38, 0.25));
+}
+
+.intro__photo {
   box-shadow: 0 12px 28px rgba(74, 51, 38, 0.2);
   rotate: -4deg; /* inclinada a la izquierda (no choca con la animación de entrada) */
 }

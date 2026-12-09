@@ -14,7 +14,7 @@ export default function DressCode({ title, code, note, avoidColors = [] }) {
             <ul className="dress__colors">
               {avoidColors.map((c) => (
                 <li key={c.name}>
-                  <span className="dress__swatch" style={{ background: c.hex }} aria-hidden="true" />
+                  <span className="dress__swatch" style={{ backgroundColor: c.hex }} aria-hidden="true" />
                   <span>{c.name}</span>
                 </li>
               ))}

@@ -86,11 +86,11 @@ export const invitation = {
 
   /* 6 ─ MÚSICA ───────────────────────────────────────────────────────────── */
   music: {
-    enabled: true,
-    src: audio('risk-it-all.mp3'),
-    startAt: 18, // segundo en el que empieza (y al que regresa cuando termina)
-    title: 'Risk It All',
-    artist: 'Bruno Mars',
+    enabled: true, // poner false para quitar la canción
+    src: audio('turning-page.mp3'),
+    startAt: 0, // segundo en el que empieza (y al que regresa cuando termina)
+    title: 'Turning Page',
+    artist: 'Sleeping At Last',
     volume: 0.5,
   },
 
@@ -126,7 +126,7 @@ export const invitation = {
       url: 'https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&text=0123456789%3A&display=swap',
     },
     googleFonts:
-      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&display=swap',
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&family=Homemade+Apple&display=swap',
     details: {
       radius: '2px', // esquinas de tarjetas y botones
     },
@@ -154,6 +154,7 @@ export const invitation = {
         greeting: 'Queridos familiares\ny amigos', // \n marca el salto de línea
         showDateLines: true, // fecha entre líneas, antes de la foto
         image: img('bienvenida.jpg'),
+        flower: img('alcatraz.webp'), // flores en la esquina de la foto; '' para quitarlas
         showSaveDate: false, // el calendario ahora es su propia sección (calendar)
         showHeadingYear: true,
         showBigDate: false, // fecha grande quitada; poner true para mostrarla
@@ -188,7 +189,15 @@ export const invitation = {
 
     { type: 'itinerary', enabled: false, props: { title: 'Itinerario', items: [] } }, // quitado; poner true para mostrarlo // items extra: { time, title, description, icon }
 
-    { type: 'locations', enabled: true, props: { title: 'Ubicación', buttonLabel: 'Ver en Google Maps' } },
+    {
+      type: 'locations',
+      enabled: true,
+      props: {
+        eyebrow: 'Itinerario',
+        title: 'Nuestro gran día',
+        buttonLabel: 'Cómo llegar',
+      },
+    },
 
     {
       type: 'gallery',
@@ -197,9 +206,9 @@ export const invitation = {
         title: '', // sin título
         placeholders: 6, // cuántos marcos mostrar mientras no hay fotos
         images: [
+          { src: img('galeria-05.jpg'), alt: 'Kary y Marce', wide: true }, // horizontal, ocupa las dos columnas
           { src: img('galeria-01.jpg'), alt: 'Kary y Marce' },
           { src: img('galeria-02.jpg'), alt: 'Kary y Marce' },
-          { src: img('galeria-05.jpg'), alt: 'Kary y Marce', wide: true }, // horizontal, ocupa las dos columnas
         ],
       },
     },
@@ -209,7 +218,7 @@ export const invitation = {
       enabled: true,
       props: {
         title: 'Dress code',
-        code: 'Formal', // PENDIENTE: confirmar (ej. "Formal", "Etiqueta")
+        code: '', // quitado; poner ej. 'Formal' para mostrarlo
         note: 'Los siguientes colores están reservados para la novia y sus damas. ¡Muchas gracias!',
         avoidColors: [
           { name: 'Azul neblina', hex: '#B9C6D6' }, // hex aproximado: ajustar al tono real
@@ -242,12 +251,15 @@ export const invitation = {
           },
           {
             icon: 'envelope',
-            title: 'Lluvia de sobres y baile del billete',
+            title: 'El día de la boda',
             description: 'También podrás participar en la lluvia de sobres y el baile del billete durante la celebración.',
           },
         ],
       },
     },
+
+    // foto grande en polaroid horizontal; cambiar `image` para usar otra
+    { type: 'photoPolaroid', enabled: true, props: { image: img('foto-polaroid.jpg'), alt: 'Kary y Marce' } },
 
     {
       type: 'rsvp',
@@ -275,7 +287,11 @@ export const invitation = {
     {
       type: 'closing',
       enabled: true,
-      props: { message: 'Gracias por acompañarnos.', photo: img('despedida.jpg') }, // mensaje PROVISIONAL
+      props: {
+        message: 'Será un día inolvidable y nos encantará compartirlo contigo.',
+        highlight: '¡Nos vemos pronto!', // va en su propio renglón
+        photo: img('despedida.jpg'),
+      },
     },
   ],
 }

@@ -3,7 +3,7 @@
 .section.rsvp-section {
   overflow: hidden;
   padding-block: 3.5rem 4rem;
-  background: #7d5c47;
+  /* el fondo beige de flores está en global.css */
 }
 
 /* Sobre y tarjeta comparten celda: la tarjeta lo estira si el formulario crece. */

@@ -1,92 +1,211 @@
-/* Fondo de flores en relieve teñido de café y, encima, un óvalo claro con las ubicaciones */
+/* Itinerario: línea de tiempo en zigzag.
+   Tamaños en cqw (ancho de la columna) para que crezcan parejo; el segundo valor de min() es el tope. */
 .places {
-  padding: 3rem 0;
-  background: url('/images/textura-flores.jpg') center top / 100% auto, #a98b74;
-  background-blend-mode: multiply;
+  --it-cafe: #6b3e2a;
+  --it-oro: #b8923f;
+  --it-crema: #f3ecdd;
+
+  overflow: hidden;
+  padding: 4rem 0.5rem 1.5rem;
+  /* el fondo está en global.css */
+  color: var(--it-cafe); /* todo el texto va del mismo color */
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums;
   text-align: center;
-  color: #4a3326;
-  font-family: var(--f-venue, 'Forum', serif);
-  font-weight: 400;
 }
-/* Extremos en medio círculo: el radio es la mitad del ancho del óvalo */
-.places__oval {
-  width: 88%;
-  margin-inline: auto;
-  padding: 20cqi 1.25rem 22cqi;
-  background: #f6f1e8;
-  border-radius: 44cqi;
-  box-shadow: 0 14px 34px rgba(50, 32, 20, 0.25);
+
+.zigzag {
+  max-width: 30rem;
+  margin: 0 auto;
 }
-.place {
+
+/* Encabezado */
+.places .heading {
+  margin-bottom: 3rem; /* aire entre el título y la línea */
+}
+
+.places .eyebrow {
+  color: var(--it-cafe);
+  font-size: min(3.5cqw, 17px);
+}
+
+.places .heading__title {
+  color: var(--it-cafe);
+  font-size: min(13.5cqw, 65px);
+}
+
+/* Cada tramo dibuja su pedazo de la línea dorada conforme se hace scroll */
+.zigzag__part {
+  position: relative;
+  padding: 3.25rem 0; /* aire entre los eventos (arriba y abajo igual: el punto queda al centro) */
+}
+
+.zigzag__part::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  background: var(--it-oro);
+  transform: scaleY(var(--draw, 0));
+  transform-origin: top;
+}
+
+/* Evento: dos columnas con la línea en medio y todo centrado en cada una */
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+}
+
+.event__when,
+.event__details {
   display: flex;
   flex-direction: column;
+  grid-row: 1;
   align-items: center;
+  text-align: center;
 }
-.place + .place {
-  margin-top: 1.8rem;
+
+.event__when,
+.event--mirrored .event__details {
+  grid-column: 1;
 }
-/* Línea corta que separa un lugar del otro */
-.place + .place::before {
-  content: '';
-  width: 1px;
-  height: 3rem;
-  margin: 0.4rem 0 1.8rem;
-  background: rgba(74, 51, 38, 0.5);
+
+.event__details,
+.event--mirrored .event__when {
+  grid-column: 2;
 }
-.place__label {
-  font-family: var(--f-highlight);
-  font-size: 2.6rem;
-  line-height: 1.2;
+
+.event__dot {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: calc(50% - 7px);
+  z-index: 1;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--it-oro);
+  border-radius: 50%;
+  background: var(--it-crema);
+  /* aparece hasta que la línea llega a él */
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 0.4s var(--ease), scale 0.4s var(--ease);
 }
-.place__time {
-  margin-top: 1.6rem;
-  font-size: 1.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+.zigzag__part[data-reached] .event__dot {
+  opacity: 1;
+  scale: 1;
 }
-.place__frame {
-  width: 78%;
-  box-shadow: 0 10px 24px rgba(40, 26, 16, 0.2);
-}
-/* Título escrito en la franja blanca de abajo de la polaroid */
-.place__frame.polaroid > .place__label {
-  display: grid;
-  place-items: center;
-  left: 0;
-  top: 79.6%;
-  width: 100%;
-  height: 20.4%;
-  font-size: 2.8rem;
+
+.event__time {
+  margin-top: 0.4rem;
+  font-size: min(8cqw, 38px);
   line-height: 1;
+  white-space: nowrap;
 }
-.place__name {
-  margin-top: 2.5rem;
-  font-size: 1.7rem;
+
+.event__time span {
+  text-transform: uppercase; /* mismo tamaño que la hora */
+}
+
+/* Fotos en marco polaroid, inclinadas hacia lados contrarios */
+.event__photo {
+  width: min(43cqw, 210px);
+  box-shadow: 0 10px 22px rgb(60 40 25 / 0.26);
+  rotate: -4deg;
+}
+
+.event--mirrored .event__photo {
+  rotate: 4deg;
+}
+
+.event__label {
+  color: var(--it-cafe);
+  font-family: var(--f-script);
+  font-size: min(9.4cqw, 45px);
+  font-weight: 400;
+}
+
+.event__name {
+  margin-top: 0.5rem;
+  font-size: min(5.6cqw, 27px);
   line-height: 1.2;
 }
-.place__address {
-  max-width: 17rem;
-  margin-top: 0.1rem;
-  font-size: 1.2rem;
-  line-height: 1.3;
+
+.event__address {
+  margin-top: 0.2rem;
+  font-size: min(4.7cqw, 22px);
+  line-height: 1.25;
 }
-.place__button {
-  margin-top: 1.3rem;
+
+.event__button svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.event__button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: min(16rem, 100%);
-  min-height: 48px;
-  border: 1px solid #7d5c47;
+  gap: 0.45em;
+  margin-top: 1rem;
+  padding: 0.7em 1em;
+  border: 1px solid var(--it-cafe);
   border-radius: 999px;
-  background: transparent;
-  color: #4a3326;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
+  color: var(--it-cafe);
+  font-family: var(--f-body, sans-serif);
+  font-size: min(2.5cqw, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.3s;
+  white-space: nowrap;
 }
-.place__button:hover {
-  background: rgba(125, 92, 71, 0.12);
+
+/* Entrada: la ceremonia llega desde la izquierda y la recepción desde la derecha */
+.event__when,
+.event__details {
+  opacity: 0;
+  translate: -24px 0;
+  transition: opacity 0.9s var(--ease), translate 0.9s var(--ease);
+}
+
+.event--mirrored .event__when,
+.event--mirrored .event__details {
+  translate: 24px 0;
+}
+
+.event.is-visible .event__when,
+.event.is-visible .event__details {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.zigzag__part[data-reached] .event__dot {
+  animation: it-pulso 1.4s var(--ease) 0.3s 2;
+}
+
+@keyframes it-pulso {
+  from {
+    box-shadow: 0 0 0 0 rgb(184 146 63 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgb(184 146 63 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event__when,
+  .event__details {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .zigzag__part[data-reached] .event__dot {
+    animation: none;
+  }
 }

@@ -1,0 +1,11 @@
+/* Polaroid horizontal grande, un poco inclinada. El fondo de flores está en global.css */
+.section.photo-polaroid {
+  padding-block: 1rem 2rem;
+}
+
+.photo-polaroid__frame {
+  width: 96%; /* deja aire a los lados para que las esquinas inclinadas no se salgan */
+  margin-inline: auto;
+  box-shadow: 0 14px 28px rgba(60, 40, 25, 0.28);
+  rotate: -3deg;
+}

@@ -43,7 +43,7 @@ function CopyValue({ label, value }) {
   )
 }
 
-/** Tarjeta blanca sobre papel; el botón muestra las opciones.
+/** Tarjeta café; el botón muestra las opciones.
  *  opciones: { icon, title, description, url?, details?: [{ label, value, copy? }] }
  *  `flowers` es opcional (PNG sin fondo) y va abajo a la derecha. */
 export default function Gifts({ title, message, buttonLabel = 'Lista de regalos', flowers, options = [] }) {

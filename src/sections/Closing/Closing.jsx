@@ -4,7 +4,7 @@ import Photo from '@/components/ui/Photo'
 import { dateParts } from '@/utils/date'
 import './Closing.css'
 
-export default function Closing({ data, message, photo }) {
+export default function Closing({ data, message, highlight, photo }) {
   const d = dateParts(data.event)
   const date = `${d.day} · ${d.month} · ${d.year}`
   return (
@@ -18,6 +18,7 @@ export default function Closing({ data, message, photo }) {
           </figure>
         )}
         {message && <p className="closing__message">{message}</p>}
+        {highlight && <p className="closing__message">{highlight}</p>}
         {!photo && <p className="eyebrow">{date}</p>}
       </Reveal>
     </Section>

@@ -1,20 +1,26 @@
-/* Tarjeta blanca sobre papel, igual que la de Regalos */
+/* Tarjeta clara con marco café, un poco cargada a la izquierda; la de Regalos (café) va a la derecha */
 .section.dress-section {
-  padding-block: 4rem 1.5rem;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
-    url('/images/papel.jpg') center top / 100% auto;
-  color: #4a3326;
+  padding-block: 0.5rem 0.5rem; /* el primer valor es el aire de arriba */
+  color: #3a2418;
 }
 
 .dress {
+  position: relative;
+  z-index: 1; /* para que la sección de abajo no corte la sombra */
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 92%;
-  margin-inline: auto;
-  padding: 2.5rem 1.5rem;
-  background: #fff;
+  width: 70%;
+  margin: 0 auto 0 9%; /* subir el 11% la acerca más al centro (17% = centrada) */
+  padding: 1.5rem 0.75rem 3.75rem; /* abajo queda libre: ahí se encima la tarjeta de Regalos */
+  border: 0.55rem solid transparent;
+  background:
+    /* papel claro: el velo blanco suaviza la textura (bajar 0.4 = se nota más) */
+    linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) padding-box,
+    url('/images/papel.jpg') center / cover padding-box,
+    url('/images/cafe.jpg') center / cover border-box,
+    #54301f border-box;
+  background-blend-mode: normal, normal, luminosity;
   box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
   font-family: var(--f-display);
   text-align: center;
@@ -22,31 +28,32 @@
 
 .dress__title {
   font-family: var(--f-display);
-  font-size: clamp(2rem, 9cqi, 2.6rem);
+  font-size: clamp(1.4rem, 6.2cqi, 1.9rem);
   font-weight: 400;
   text-transform: uppercase;
 }
 
 .dress__code {
-  margin: 0.6rem 0 0;
-  font-size: 1.35rem;
+  margin: 0.3rem 0 0;
+  font-size: 1.1rem;
   font-style: italic;
 }
 
 .dress__note {
   max-width: 20rem;
-  margin: 0.9rem 0 0;
-  font-size: 1.15rem;
-  line-height: 1.45;
+  margin: 0.6rem 0 0;
+  font-family: var(--f-body); /* Jost: redonda y legible */
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .dress__colors {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 1rem 0 0;
   padding: 0;
 }
 
@@ -54,14 +61,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 1rem;
+  gap: 0.4rem;
+  font-family: var(--f-body);
+  font-size: 0.9rem;
 }
 
+/* Muestra de color plana, sin sombra */
 .dress__swatch {
-  width: 4.5rem;
-  height: 4.5rem;
-  border: 1px solid rgba(74, 51, 38, 0.3);
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgb(74 51 38 / 0.3); /* para que el blanco se distinga */
   border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(74, 51, 38, 0.12);
 }

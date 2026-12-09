@@ -30,6 +30,7 @@ export default function CoupleIntro({
   highlight,
   greeting,
   image,
+  flower,
   panelImage,
   showSaveDate = false,
   showHeadingYear = true,
@@ -61,8 +62,11 @@ export default function CoupleIntro({
         )}
         {showDateLines && <DateLines data={data} />}
         {image && (
-          <Reveal className="intro__photo polaroid polaroid--cuadrado">
-            <Photo src={image} alt={data.couple.displayNames} ratio="1 / 1" />
+          <Reveal className="intro__frame">
+            <div className="intro__photo polaroid polaroid--cuadrado">
+              <Photo src={image} alt={data.couple.displayNames} ratio="1 / 1" />
+            </div>
+            {flower && <img className="intro__flower" src={flower} alt="" />}
           </Reveal>
         )}
         {showSaveDate && (

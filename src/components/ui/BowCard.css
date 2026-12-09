@@ -1,0 +1,61 @@
+/* Tarjeta blanca con moño y sello sobre una tarjeta café, ambas inclinadas.
+   Todo se mide en cqw para conservar la proporción en cualquier celular.
+   La sección que la use necesita `overflow: hidden`, para que las esquinas no ensanchen la página. */
+.bow-card {
+  position: relative;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  padding: 20cqw 0 12cqw;
+  container-type: inline-size;
+}
+
+/* Tarjeta café de atrás */
+.bow-card::before {
+  content: '';
+  position: absolute;
+  inset: 7cqw 8.5cqw;
+  background: url('/images/cafe.jpg') center / cover, #54301f;
+  background-blend-mode: luminosity; /* textura de la foto, tono del color de arriba */
+  box-shadow: 0 14px 28px rgba(30, 18, 10, 0.35);
+  rotate: 12deg;
+  transition: rotate 0.4s ease;
+}
+
+.bow-card__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+  width: 74%;
+  margin-inline: auto;
+  padding: 15cqw 5cqw 8cqw;
+  box-shadow: 0 8px 18px rgba(30, 18, 10, 0.28);
+  rotate: -5deg;
+  transition: rotate 0.4s ease;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: #4a3326;
+  font-family: var(--f-display);
+  text-align: center;
+}
+
+/* Enderezadas (para formularios o texto largo) */
+.bow-card--straight::before,
+.bow-card--straight .bow-card__paper {
+  rotate: 0deg;
+}
+
+/* Moño (la imagen ya trae el sello): translate pone el sello al centro del borde superior */
+.bow-card__bow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 78cqw;
+  max-width: none;
+  translate: -53.4% -20.7%;
+  transform-origin: 53.4% 20.7%; /* gira alrededor del sello */
+  rotate: 4deg;
+  filter: drop-shadow(0 3px 4px rgba(30, 18, 10, 0.28));
+  pointer-events: none;
+}

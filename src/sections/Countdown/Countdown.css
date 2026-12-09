@@ -4,7 +4,7 @@
   display: grid;
   align-content: center;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100lvh; /* alto completo, también cuando el navegador del celular esconde sus barras */
   background: #5a3e2b; /* café, igual que el calendario */
 }
 
