@@ -8,7 +8,7 @@
   justify-content: center;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(20, 28, 42, 0.92);
+  background: rgb(99 67 49 / 0.96); /* café de la invitación (--c-brown) */
   animation: lightbox-in 0.35s var(--ease);
 }
 
@@ -22,6 +22,11 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   background: none;
   border: 0;
   color: #fff;
@@ -38,14 +43,22 @@
 }
 
 .lightbox__nav button {
-  padding: 0.6rem 0.4rem;
-  background: none;
-  border: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
   color: inherit;
-  text-transform: uppercase;
-  letter-spacing: inherit;
-  font-size: inherit;
   cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+
+.lightbox__nav button:hover,
+.lightbox__nav button:focus-visible {
+  background: rgb(255 255 255 / 0.14);
 }
 
 @keyframes lightbox-in {

@@ -37,14 +37,14 @@ export default function Lightbox({ images, index, onClose, onChange }) {
       <img src={current.src} alt={current.alt || ''} onClick={(e) => e.stopPropagation()} />
       {images.length > 1 && (
         <div className="lightbox__nav" onClick={(e) => e.stopPropagation()}>
-          <button type="button" onClick={() => onChange((index - 1 + images.length) % images.length)}>
-            Anterior
+          <button type="button" aria-label="Foto anterior" onClick={() => onChange((index - 1 + images.length) % images.length)}>
+            <Icon name="arrow-left" size={22} />
           </button>
           <span>
             {index + 1} / {images.length}
           </span>
-          <button type="button" onClick={() => onChange((index + 1) % images.length)}>
-            Siguiente
+          <button type="button" aria-label="Foto siguiente" onClick={() => onChange((index + 1) % images.length)}>
+            <Icon name="arrow-right" size={22} />
           </button>
         </div>
       )}

@@ -67,12 +67,12 @@
   font-size: min(5.3cqi, 1.62rem);
 }
 
-/* Las fotos van en zigzag y se enciman: izquierda (más grande), derecha (más chica)…
-   La diferencia de tamaño y de inclinación hace que la composición se vea intencional. */
+/* Las fotos van en zigzag y se enciman: izquierda y derecha del mismo tamaño;
+   la diferencia de inclinación hace que la composición se vea intencional. */
 .polaroids__item {
   position: relative;
   z-index: 1;
-  width: 42%;
+  width: 48%;
 }
 
 .polaroids__card + .polaroids__item {
@@ -84,12 +84,11 @@
 }
 
 .polaroids__item:nth-of-type(odd) {
-  margin-left: 48%;
+  margin-left: 46%;
 }
 
 .polaroids__item:nth-of-type(even) {
-  width: 50%;
-  margin-left: 10%;
+  margin-left: 6%;
 }
 
 .polaroids__frame {

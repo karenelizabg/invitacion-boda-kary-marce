@@ -202,3 +202,44 @@ button {
   position: absolute;
   inset: min(0px, calc((100% - 44px) / 2));
 }
+
+/* Relleno muy sutil al pasar el cursor por un botón (solo con mouse; en celular no se queda "pegado").
+   Los botones café sobre claro usan café; los que van sobre café o sobre foto usan marfil/blanco. */
+@media (hover: hover) {
+  .event__button,
+  .rsvp__button,
+  .rsvp__cancel,
+  .gift__tab,
+  .gift__copy,
+  .hero__scroll,
+  .lightbox__close,
+  .music {
+    transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .rsvp__cancel,
+  .gift__copy,
+  .hero__scroll,
+  .lightbox__close {
+    border-radius: 999px;
+  }
+  .rsvp__cancel {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .event__button:hover,
+  .rsvp__button:hover,
+  .rsvp__cancel:hover {
+    background-color: rgb(99 67 49 / 0.07);
+  }
+  .gift__tab:hover,
+  .gift__copy:hover {
+    background-color: rgb(248 243 234 / 0.08);
+  }
+  .hero__scroll:hover,
+  .lightbox__close:hover {
+    background-color: rgb(255 255 255 / 0.14);
+  }
+  .music:hover {
+    background-color: color-mix(in srgb, var(--c-surface) 85%, transparent);
+  }
+}
