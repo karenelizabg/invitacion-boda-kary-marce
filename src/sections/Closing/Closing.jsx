@@ -6,7 +6,7 @@ import './Closing.css'
 
 export default function Closing({ data, message, highlight, photo }) {
   const d = dateParts(data.event)
-  const date = `${d.day} · ${d.month} · ${d.year}`
+  const date = `${d.day} / ${d.month} / ${d.year}`
   return (
     <Section id="despedida" tone="light" className="closing">
       <Reveal className="closing__inner">

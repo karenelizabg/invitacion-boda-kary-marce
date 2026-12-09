@@ -123,6 +123,7 @@ export const invitation = {
       amp: '"Parisienne", cursive', // solo el "&" entre los nombres // nombres de la pareja
       message: '"Lora", Georgia, serif', // mensaje de bienvenida
       highlight: '"Great Vibes", cursive', // "Nuestra Boda"
+      closing: '"Tangerine", cursive', // mensaje de despedida
       venue: '"Forum", serif', // ubicaciones
       display: '"Cormorant Garamond", Georgia, serif', // títulos y números grandes
       body: '"Jost", system-ui, sans-serif', // texto
@@ -134,7 +135,7 @@ export const invitation = {
       url: 'https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&text=0123456789%3A&display=swap',
     },
     googleFonts:
-      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&family=Nothing+You+Could+Do&display=swap',
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&family=Nothing+You+Could+Do&family=Tangerine:wght@400;700&display=swap',
     details: {
       radius: '2px', // esquinas de tarjetas y botones
     },
@@ -299,8 +300,8 @@ export const invitation = {
       type: 'closing',
       enabled: true,
       props: {
-        message: 'Será un día inolvidable y nos encantará compartirlo contigo.',
-        highlight: '¡Nos vemos pronto!', // va en su propio renglón
+        message: 'El amor es una bendición de Dios, y compartirlo\ncon ustedes hace este día aún más especial.\n¡Gracias por acompañarnos!', // \n = salto de línea
+        highlight: '', // renglón aparte debajo del mensaje (antes: '¡Nos vemos pronto!')
         photo: img('despedida.jpg'),
       },
     },
