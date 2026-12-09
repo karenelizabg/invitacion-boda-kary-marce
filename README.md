@@ -21,7 +21,8 @@ npm run build    # producción (carpeta dist/)
 | Fotos                                                      | `public/images/` + `img('archivo.jpg')`   |
 | Activar / desactivar / reordenar secciones                 | arreglo `sections` (cambia `enabled`/orden) |
 | RSVP (WhatsApp, fecha límite, preguntas)                   | sección `rsvp`                            |
-| Sobre de apertura                                          | `envelope.enabled`                        |
+| Sobre de apertura                                          | `envelope.enabled` (la fecha sale de `event.date`) |
+| Título/descripción/imagen al compartir el enlace (WhatsApp) | `index.html` (etiquetas `og:`) + `public/images/og-image.jpg`; mantener igual que `meta` |
 
 Los campos marcados `PENDIENTE` / `PROVISIONAL` en `src/data/index.js` faltan o son textos de arranque.
 
@@ -37,6 +38,7 @@ src/
 ├─ utils/        fechas, enlaces (Maps/WhatsApp), rutas de assets
 └─ assets/       (reservado) recursos importados desde código
 public/          images/ y audio/ (se referencian desde la configuración)
+recursos-sin-usar/  originales en alta resolución de fotos optimizadas (no se publican)
 ```
 
 ## Agregar una sección nueva

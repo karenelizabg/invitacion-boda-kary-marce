@@ -13,7 +13,7 @@
 .bow-card::before {
   content: '';
   position: absolute;
-  inset: 7cqw 8.5cqw;
+  inset: 13cqw 15cqw; /* más chica = se asoma menos café alrededor de la tarjeta blanca */
   background: url('/images/cafe.jpg') center / cover, var(--c-brown);
   background-blend-mode: luminosity; /* textura de la foto, tono del color de arriba */
   box-shadow: 0 14px 28px rgba(30, 18, 10, 0.35);

@@ -63,7 +63,7 @@ export default function Rsvp({
       <Reveal className="rsvp__stage">
         <img className="rsvp__envelope" src={img('rsvp-sobre-flores.webp')} alt="" />
 
-        <div className="rsvp__card" style={{ backgroundImage: `url(${img('rsvp-tarjeta.png')})` }}>
+        <div className="rsvp__card" style={{ backgroundImage: `url(${img('rsvp-tarjeta.webp')})` }}>
           <p className="rsvp__lead">
             Hemos reservado
             <strong>

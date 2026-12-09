@@ -1,4 +1,4 @@
-/* Polaroid horizontal cargada a la derecha y encimada sobre la tarjeta de Dress code.
+/* Polaroid horizontal, grande y centrada, separada de la tarjeta de Dress code.
    El fondo de flores está en global.css */
 .section.photo-polaroid {
   display: flow-root; /* el margen negativo mueve solo la foto, no el fondo */
@@ -8,8 +8,8 @@
 .photo-polaroid__slot {
   position: relative;
   z-index: 2;
-  width: 66%;
-  margin: -3.5rem 4% 0 auto;
+  width: 92%;
+  margin: 0 auto;
 }
 
 .photo-polaroid__frame {

@@ -8,7 +8,7 @@ import './BowCard.css'
 export default function BowCard({ children, straight = false }) {
   return (
     <div className={`bow-card${straight ? ' bow-card--straight' : ''}`}>
-      <div className="bow-card__paper" style={{ backgroundImage: `url(${img('rsvp-tarjeta.png')})` }}>
+      <div className="bow-card__paper" style={{ backgroundImage: `url(${img('tarjeta-papel.webp')})` }}>
         <img className="bow-card__bow" src={img('rsvp-mono.webp')} alt="" />
         {children}
       </div>

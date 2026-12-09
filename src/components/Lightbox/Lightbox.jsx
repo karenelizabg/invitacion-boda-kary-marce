@@ -1,9 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Icon from '@/components/ui/Icon'
 import './Lightbox.css'
 
 /** Visor de fotos a pantalla completa. `index` = null cuando está cerrado. */
 export default function Lightbox({ images, index, onClose, onChange }) {
+  const closeRef = useRef(null)
+  const isOpen = index !== null
+
+  // Al abrir, el foco pasa al visor (teclado y lectores de pantalla); al cerrar regresa a la foto que lo abrió.
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const opener = document.activeElement
+    closeRef.current?.focus()
+    return () => opener?.focus?.()
+  }, [isOpen])
+
   useEffect(() => {
     if (index === null) return undefined
     const onKey = (e) => {
@@ -20,7 +31,7 @@ export default function Lightbox({ images, index, onClose, onChange }) {
 
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galería" onClick={onClose}>
-      <button type="button" className="lightbox__close" onClick={onClose} aria-label="Cerrar">
+      <button ref={closeRef} type="button" className="lightbox__close" onClick={onClose} aria-label="Cerrar">
         <Icon name="close" />
       </button>
       <img src={current.src} alt={current.alt || ''} onClick={(e) => e.stopPropagation()} />

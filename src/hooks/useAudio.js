@@ -18,7 +18,8 @@ export function useAudio({ enabled, src, volume = 0.5, loop = true, startAt = 0 
     // El `loop` nativo regresa al segundo 0; con `startAt` se repite a mano desde ese punto.
     el.loop = loop && !startAt
     el.volume = volume
-    el.preload = 'auto'
+    // 'none': la canción (7 MB) se descarga hasta que el invitado abre el sobre, no al cargar la página
+    el.preload = 'none'
     const onError = () => setAvailable(false)
     const onPlay = () => setPlaying(true)
     const onPause = () => setPlaying(false)

@@ -1,59 +1,49 @@
-/* Tarjeta clara con marco café, un poco cargada a la izquierda; la foto polaroid se encima a la derecha */
+/* Tarjeta con moño (BowCard). Las medidas están en cqw: se escalan con el ancho de la tarjeta, igual en cualquier celular. */
 .section.dress-section {
-  padding-block: 0.5rem 0.5rem; /* el primer valor es el aire de arriba */
+  padding-block: 0.5rem 2.5rem; /* aire entre la tarjeta y la foto de abajo */
+  overflow: hidden; /* las esquinas de la tarjeta café inclinada no deben ensanchar la página */
   color: var(--c-ink);
-}
-
-.dress {
-  position: relative;
-  z-index: 1; /* para que la sección de abajo no corte la sombra */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 70%;
-  margin: 0 auto 0 9%; /* subir el 11% la acerca más al centro (17% = centrada) */
-  padding: 1.5rem 0.75rem 3.75rem; /* abajo queda libre: ahí se encima la foto */
-  border: 0.3rem solid transparent; /* marco café más delgado */
-  background:
-    /* papel claro y cálido: el velo crema suaviza la textura (bajar 0.5 = se nota más) */
-    linear-gradient(rgb(246 234 214 / 0.5), rgb(246 234 214 / 0.5)) padding-box,
-    url('/images/papel.jpg') center / cover padding-box,
-    url('/images/cafe.jpg') center / cover border-box,
-    var(--c-brown) border-box;
-  background-blend-mode: normal, normal, luminosity;
-  box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
-  font-family: var(--f-display);
-  text-align: center;
 }
 
 .dress__title {
   font-family: var(--f-display);
-  font-size: clamp(1.4rem, 6.2cqi, 1.9rem);
+  margin-top: 5cqw; /* baja el título para que el listón no lo tape */
+  font-size: clamp(0.95rem, 5.6cqw, 1.7rem);
   font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .dress__code {
-  margin: 0.3rem 0 0;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 4.6cqw;
   font-style: italic;
 }
 
 .dress__note {
   max-width: 20rem;
-  margin: 1.1rem 0 0; /* más aire respecto al título */
+  margin: 1cqw 0 0;
   font-family: var(--f-body); /* Jost: redonda y legible */
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 4.2cqw, 1rem);
   line-height: 1.5;
+}
+
+.dress__label {
+  margin: 3cqw 0 0;
+  font-family: var(--f-display);
+  font-size: clamp(0.58rem, 2.9cqw, 0.75rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-brown-soft);
 }
 
 .dress__colors {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 4cqw;
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1cqw 0 0;
   padding: 0;
 }
 
@@ -61,15 +51,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem; /* etiqueta más separada del círculo */
-  font-family: var(--f-body);
-  font-size: 0.9rem;
+  gap: 2.4cqw;
+  font-family: var(--f-display);
+  font-size: clamp(0.75rem, 3.7cqw, 0.95rem);
 }
 
 /* Muestra de color plana, sin sombra */
 .dress__swatch {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: clamp(2rem, 10.5cqw, 3rem);
+  height: clamp(2rem, 10.5cqw, 3rem);
   border: 1px solid rgb(74 51 38 / 0.3); /* para que el blanco se distinga */
   border-radius: 50%;
 }

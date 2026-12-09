@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Names from '@/components/ui/Names'
 import { img } from '@/utils/assets'
+import { dateParts } from '@/utils/date'
 import './Envelope.css'
 
 /**
@@ -8,8 +9,11 @@ import './Envelope.css'
  * Al tocarlo la solapa gira, sale la carta, se asoma la foto y el sobre baja para mostrar la invitación.
  * `onOpen` se llama en el gesto del usuario (ideal para iniciar la música); `onDone` al terminar la animación.
  */
-export default function Envelope({ config, couple, onOpen, onDone }) {
+export default function Envelope({ config, couple, event, onOpen, onDone }) {
   const [stage, setStage] = useState('closed') // closed | opening | leaving
+  // La fecha se toma de `event.date`, así nunca queda distinta al resto de la invitación.
+  const { day, month, year } = dateParts(event)
+  const date = config.date || `${day} · ${month} · ${year}`
 
   const handleOpen = () => {
     if (stage !== 'closed') return
@@ -25,7 +29,7 @@ export default function Envelope({ config, couple, onOpen, onDone }) {
         <p className="env__title-names">
           <Names text={couple.displayNames} />
         </p>
-        {config.date && <p className="env__title-date">{config.date}</p>}
+        <p className="env__title-date">{date}</p>
       </div>
       <div className="env">
         <div className="env__part env__back" />

@@ -38,6 +38,7 @@
 }
 
 .lightbox__nav button {
+  padding: 0.6rem 0.4rem;
   background: none;
   border: 0;
   color: inherit;

@@ -134,7 +134,7 @@ export const invitation = {
       url: 'https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&text=0123456789%3A&display=swap',
     },
     googleFonts:
-      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&family=Homemade+Apple&display=swap',
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Parisienne&family=Lora:wght@400;700&family=Great+Vibes&family=Forum&family=Nothing+You+Could+Do&display=swap',
     details: {
       radius: '2px', // esquinas de tarjetas y botones
     },
@@ -143,7 +143,7 @@ export const invitation = {
   /* 8 ─ SOBRE ────────────────────────────────────────────────────────────── */
   envelope: {
     enabled: true, // poner false para quitar el sobre
-    date: '10 · 04 · 2027', // fecha arriba del sobre, debajo de los nombres
+    // La fecha de arriba del sobre sale de `event.date`. Para escribir otro texto: date: '10 · 04 · 2027'
     hint: 'Haz click para abrir', // texto debajo del sobre
     caption: 'Nuestra boda', // texto de la tarjeta, arriba de los nombres
     photo: img('foto-sobre.jpg'), // foto de la pareja que sale del sobre
@@ -227,6 +227,7 @@ export const invitation = {
       enabled: true,
       props: {
         title: 'Dress code',
+        colorsLabel: '', // sin texto sobre las muestras; para mostrarlo poner ej. 'Colores reservados'
         code: '', // quitado; poner ej. 'Formal' para mostrarlo
         note: 'Los siguientes colores están reservados para la novia y sus damas. ¡Muchas gracias!',
         avoidColors: [

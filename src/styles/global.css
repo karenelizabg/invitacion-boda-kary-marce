@@ -180,3 +180,25 @@ button {
     var(--c-ivory);
   background-blend-mode: normal, multiply;
 }
+
+/* Área táctil mínima de 44 px: los botones conservan su tamaño visual, solo se agranda la zona que responde al dedo. */
+.event__button,
+.datebar .btn.datebar__button,
+.rsvp__button,
+.rsvp__cancel,
+.gifts-card__button,
+.lightbox__nav button {
+  position: relative;
+}
+.event__button::after,
+.datebar .btn.datebar__button::after,
+.rsvp__button::after,
+.rsvp__cancel::after,
+.gifts-card__button::after,
+.lightbox__nav button::after,
+.hero__scroll::after,
+.music::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 44px) / 2));
+}

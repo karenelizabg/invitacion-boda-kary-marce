@@ -6,9 +6,16 @@ import MusicPlayer from '@/components/MusicPlayer/MusicPlayer'
 import { useAudio } from '@/hooks/useAudio'
 
 export default function App() {
-  const { envelope, music, couple, sections } = invitation
+  const { envelope, music, couple, event, sections } = invitation
   const [introDone, setIntroDone] = useState(!envelope.enabled)
   const audio = useAudio(music)
+
+  // Al recargar, el navegador recuerda el scroll: con sobre, la invitación debe empezar siempre desde arriba.
+  useEffect(() => {
+    if (!envelope.enabled) return
+    window.history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
+  }, [envelope.enabled])
 
   // Mientras el sobre está cerrado no se puede hacer scroll.
   useEffect(() => {
@@ -23,7 +30,7 @@ export default function App() {
 
   return (
     <>
-      {!introDone && <Envelope config={envelope} couple={couple} onOpen={handleOpen} onDone={() => setIntroDone(true)} />}
+      {!introDone && <Envelope config={envelope} couple={couple} event={event} onOpen={handleOpen} onDone={() => setIntroDone(true)} />}
 
       <main>
         {sections
