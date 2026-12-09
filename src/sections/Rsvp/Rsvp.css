@@ -20,9 +20,25 @@
   align-self: start;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 669 / 807;
+  aspect-ratio: 1100 / 1329;
   margin-top: 11.5cqw; /* baja el sobre para que su sello asome debajo de la tarjeta */
   filter: drop-shadow(0 12px 20px rgba(60, 40, 25, 0.28));
+}
+
+/* Copia recortada del sello: va encima de la tarjeta, justo sobre el sello pintado en el sobre.
+   Con el formulario abierto la tarjeta crece y lo tapa, así que se oculta. */
+.rsvp__seal {
+  position: absolute;
+  z-index: 4;
+  left: 38.73cqw;
+  top: calc(11.5cqw + 68.7cqw);
+  width: 22.36cqw;
+  pointer-events: none;
+  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(60, 40, 25, 0.35));
+}
+
+.rsvp-section--open .rsvp__seal {
+  display: none;
 }
 
 .rsvp__card {
@@ -36,7 +52,7 @@
   align-items: center;
   gap: 3cqw;
   width: 84%;
-  margin-top: 11cqw;
+  margin-top: 25cqw; /* la tarjeta baja y tapa la parte de arriba del sello del sobre */
   padding: 9cqw;
   background-size: 100% 100%;
   background-repeat: no-repeat;

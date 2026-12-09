@@ -164,6 +164,7 @@ export default function Rsvp({
           )}
         </div>
 
+        <img className="rsvp__seal" src={img('rsvp-sello-flor.webp')} alt="" />
       </Reveal>
     </Section>
   )
