@@ -1,4 +1,4 @@
-/* Tarjeta clara con marco café, un poco cargada a la izquierda; la de Regalos (café) va a la derecha */
+/* Tarjeta clara con marco café, un poco cargada a la izquierda; la foto polaroid se encima a la derecha */
 .section.dress-section {
   padding-block: 0.5rem 0.5rem; /* el primer valor es el aire de arriba */
   color: #3a2418;
@@ -12,7 +12,7 @@
   align-items: center;
   width: 70%;
   margin: 0 auto 0 9%; /* subir el 11% la acerca más al centro (17% = centrada) */
-  padding: 1.5rem 0.75rem 3.75rem; /* abajo queda libre: ahí se encima la tarjeta de Regalos */
+  padding: 1.5rem 0.75rem 3.75rem; /* abajo queda libre: ahí se encima la foto */
   border: 0.55rem solid transparent;
   background:
     /* papel claro: el velo blanco suaviza la textura (bajar 0.4 = se nota más) */

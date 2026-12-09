@@ -135,8 +135,8 @@ export const invitation = {
   /* 8 ─ SOBRE ────────────────────────────────────────────────────────────── */
   envelope: {
     enabled: true, // poner false para quitar el sobre
-    title: 'Tienes una invitación especial', // frase arriba del sobre
-    hint: 'Toca para abrir',
+    date: '10 · 04 · 2027', // fecha arriba del sobre, debajo de los nombres
+    hint: 'Haz click para abrir', // texto debajo del sobre
     caption: 'Nuestra boda', // texto de la tarjeta, arriba de los nombres
     photo: img('foto-sobre.jpg'), // foto de la pareja que sale del sobre
   },
@@ -209,6 +209,7 @@ export const invitation = {
           { src: img('galeria-05.jpg'), alt: 'Kary y Marce', wide: true }, // horizontal, ocupa las dos columnas
           { src: img('galeria-01.jpg'), alt: 'Kary y Marce' },
           { src: img('galeria-02.jpg'), alt: 'Kary y Marce' },
+          { src: img('galeria-33.jpg'), alt: 'Kary y Marce', wide: true },
         ],
       },
     },
@@ -228,6 +229,32 @@ export const invitation = {
     },
 
     { type: 'photo', enabled: false, props: { image: img('foto-40.jpg'), ratio: '2 / 3' } }, // quitada; poner true para mostrarla
+
+    // foto grande en polaroid horizontal; cambiar `image` para usar otra
+    { type: 'photoPolaroid', enabled: true, props: { image: img('foto-polaroid-113.jpg'), alt: 'Kary y Marce' } },
+
+    {
+      type: 'rsvp',
+      enabled: true,
+      props: {
+        title: 'Confirma tu asistencia',
+        message: 'especialmente para ti. ¡Nos encantará compartir este día contigo!',
+        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
+        deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
+        countryCode: '52',
+        // PENDIENTE: confirmar a quién pertenece cada número.
+        contacts: [
+          { label: 'Kary', number: '3173831808' },
+          { label: 'Marce', number: '3171047139' },
+        ],
+        questions: {
+          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
+          dietary: { enabled: false, label: 'Restricciones alimenticias' },
+          song: { enabled: false, label: 'Canción para bailar' },
+          transport: { enabled: false, label: '¿Necesitas transporte?' },
+        },
+      },
+    },
 
     {
       type: 'gifts',
@@ -255,32 +282,6 @@ export const invitation = {
             description: 'También podrás participar en la lluvia de sobres y el baile del billete durante la celebración.',
           },
         ],
-      },
-    },
-
-    // foto grande en polaroid horizontal; cambiar `image` para usar otra
-    { type: 'photoPolaroid', enabled: true, props: { image: img('foto-polaroid.jpg'), alt: 'Kary y Marce' } },
-
-    {
-      type: 'rsvp',
-      enabled: true,
-      props: {
-        title: 'Confirma tu asistencia',
-        message: 'para ti. Nos encantaría contar con tu presencia en este día tan especial.', // PROVISIONAL
-        passes: 2, // PENDIENTE: pases por defecto; por invitado se cambia en el enlace con ?pases=3
-        deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
-        countryCode: '52',
-        // PENDIENTE: confirmar a quién pertenece cada número.
-        contacts: [
-          { label: 'Kary', number: '3173831808' },
-          { label: 'Marce', number: '3171047139' },
-        ],
-        questions: {
-          attendees: { enabled: true, max: 6, label: 'Número de asistentes' },
-          dietary: { enabled: false, label: 'Restricciones alimenticias' },
-          song: { enabled: false, label: 'Canción para bailar' },
-          transport: { enabled: false, label: '¿Necesitas transporte?' },
-        },
       },
     },
 

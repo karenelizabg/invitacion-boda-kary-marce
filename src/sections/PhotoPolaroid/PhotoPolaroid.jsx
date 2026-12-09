@@ -8,7 +8,7 @@ export default function PhotoPolaroid({ image, alt = '' }) {
   if (!image) return null
   return (
     <Section id="foto" tone="light" className="photo-polaroid">
-      <Reveal>
+      <Reveal className="photo-polaroid__slot">
         <div className="photo-polaroid__frame polaroid polaroid--horizontal">
           <img src={image} alt={alt} loading="lazy" decoding="async" />
         </div>

@@ -137,7 +137,7 @@
   scale: -1 1; /* volteadas en espejo; quitar esta línea para el original */
   rotate: 18deg; /* giro hacia la derecha */
   pointer-events: none;
-  filter: drop-shadow(0 6px 8px rgba(74, 51, 38, 0.25));
+  filter: drop-shadow(0 5px 7px rgba(74, 51, 38, 0.16));
 }
 
 .intro__photo {

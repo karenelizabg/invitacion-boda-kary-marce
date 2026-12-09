@@ -13,7 +13,7 @@ function getPasses(fallback) {
 }
 
 /**
- * Sobre abierto con tarjeta y sello. El botón despliega el formulario dentro de la tarjeta
+ * Sobre abierto con tarjeta; el sello va en la imagen del sobre. El botón despliega el formulario dentro de la tarjeta
  * y la confirmación se envía por WhatsApp. Las preguntas se activan en `questions`.
  */
 export default function Rsvp({
@@ -61,8 +61,7 @@ export default function Rsvp({
     <Section id="confirmacion" tone="light" className={`rsvp-section${open ? ' rsvp-section--open' : ''}`}>
       <h2 className="sr-only">{title}</h2>
       <Reveal className="rsvp__stage">
-        <img className="rsvp__envelope" src={img('rsvp-sobre.png')} alt="" />
-        <img className="rsvp__flowers" src={img('rsvp-flores.png')} alt="" />
+        <img className="rsvp__envelope" src={img('rsvp-sobre-flores.webp')} alt="" />
 
         <div className="rsvp__card" style={{ backgroundImage: `url(${img('rsvp-tarjeta.png')})` }}>
           <p className="rsvp__lead">
@@ -165,7 +164,6 @@ export default function Rsvp({
           )}
         </div>
 
-        <img className="rsvp__seal" src={img('rsvp-sello.webp')} alt="" />
       </Reveal>
     </Section>
   )

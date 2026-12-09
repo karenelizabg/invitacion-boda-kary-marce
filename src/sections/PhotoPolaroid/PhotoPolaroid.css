@@ -1,11 +1,18 @@
-/* Polaroid horizontal grande, un poco inclinada. El fondo de flores está en global.css */
+/* Polaroid horizontal cargada a la derecha y encimada sobre la tarjeta de Dress code.
+   El fondo de flores está en global.css */
 .section.photo-polaroid {
-  padding-block: 1rem 2rem;
+  display: flow-root; /* el margen negativo mueve solo la foto, no el fondo */
+  padding-block: 0 1.5rem;
+}
+
+.photo-polaroid__slot {
+  position: relative;
+  z-index: 2;
+  width: 66%;
+  margin: -3.5rem 4% 0 auto;
 }
 
 .photo-polaroid__frame {
-  width: 96%; /* deja aire a los lados para que las esquinas inclinadas no se salgan */
-  margin-inline: auto;
   box-shadow: 0 14px 28px rgba(60, 40, 25, 0.28);
   rotate: -3deg;
 }
