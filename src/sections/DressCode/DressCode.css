@@ -1,7 +1,7 @@
 /* Tarjeta clara con marco café, un poco cargada a la izquierda; la foto polaroid se encima a la derecha */
 .section.dress-section {
   padding-block: 0.5rem 0.5rem; /* el primer valor es el aire de arriba */
-  color: #3a2418;
+  color: var(--c-ink);
 }
 
 .dress {
@@ -13,13 +13,13 @@
   width: 70%;
   margin: 0 auto 0 9%; /* subir el 11% la acerca más al centro (17% = centrada) */
   padding: 1.5rem 0.75rem 3.75rem; /* abajo queda libre: ahí se encima la foto */
-  border: 0.55rem solid transparent;
+  border: 0.3rem solid transparent; /* marco café más delgado */
   background:
-    /* papel claro: el velo blanco suaviza la textura (bajar 0.4 = se nota más) */
-    linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) padding-box,
+    /* papel claro y cálido: el velo crema suaviza la textura (bajar 0.5 = se nota más) */
+    linear-gradient(rgb(246 234 214 / 0.5), rgb(246 234 214 / 0.5)) padding-box,
     url('/images/papel.jpg') center / cover padding-box,
     url('/images/cafe.jpg') center / cover border-box,
-    #54301f border-box;
+    var(--c-brown) border-box;
   background-blend-mode: normal, normal, luminosity;
   box-shadow: 0 10px 24px rgba(74, 51, 38, 0.16);
   font-family: var(--f-display);
@@ -41,7 +41,7 @@
 
 .dress__note {
   max-width: 20rem;
-  margin: 0.6rem 0 0;
+  margin: 1.1rem 0 0; /* más aire respecto al título */
   font-family: var(--f-body); /* Jost: redonda y legible */
   font-size: 0.95rem;
   line-height: 1.5;
@@ -61,15 +61,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.8rem; /* etiqueta más separada del círculo */
   font-family: var(--f-body);
   font-size: 0.9rem;
 }
 
 /* Muestra de color plana, sin sombra */
 .dress__swatch {
-  width: 2.9rem;
-  height: 2.9rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 1px solid rgb(74 51 38 / 0.3); /* para que el blanco se distinga */
   border-radius: 50%;
 }

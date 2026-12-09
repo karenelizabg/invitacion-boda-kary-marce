@@ -13,15 +13,18 @@
   width: min(100%, 440px);
   margin-inline: auto;
   container-type: inline-size;
+  --k: 0.9; /* tamaño del sobre (y de su sello) respecto al ancho de la sección */
+  --env-top: 15cqw; /* lo que baja el sobre desde arriba */
 }
 
 .rsvp__envelope {
   grid-area: 1 / 1;
   align-self: start;
+  justify-self: center;
   z-index: 1;
-  width: 100%;
+  width: calc(100% * var(--k));
   aspect-ratio: 1100 / 1329;
-  margin-top: 11.5cqw; /* baja el sobre para que su sello asome debajo de la tarjeta */
+  margin-top: var(--env-top); /* baja el sobre para que su sello asome debajo de la tarjeta */
   filter: drop-shadow(0 12px 20px rgba(60, 40, 25, 0.28));
 }
 
@@ -30,9 +33,10 @@
 .rsvp__seal {
   position: absolute;
   z-index: 4;
-  left: 38.73cqw;
-  top: calc(11.5cqw + 68.7cqw);
-  width: 22.36cqw;
+  /* posición del sello dentro de la imagen del sobre (426/1100 de ancho, 756/1329 de alto), escalada con --k */
+  left: calc(50cqw * (1 - var(--k)) + 38.73cqw * var(--k));
+  top: calc(var(--env-top) + 68.7cqw * var(--k));
+  width: calc(22.36cqw * var(--k));
   pointer-events: none;
   filter: drop-shadow(0 1.2cqw 1.6cqw rgba(60, 40, 25, 0.35));
 }
@@ -52,11 +56,11 @@
   align-items: center;
   gap: 3cqw;
   width: 84%;
-  margin-top: 25cqw; /* la tarjeta baja y tapa la parte de arriba del sello del sobre */
+  margin-top: 21cqw; /* la tarjeta baja y tapa la parte de arriba del sello del sobre */
   padding: 9cqw;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #4a3326;
+  color: var(--c-ink);
   font-family: var(--f-display);
   text-align: center;
 }
@@ -69,7 +73,7 @@
 
 .rsvp__lead strong {
   display: block;
-  margin: 1.2cqw 0 1.6cqw;
+  margin: 1.6cqw 0 3.6cqw; /* más aire entre el número de pases y el texto de abajo */
   font-family: var(--f-display); /* el número de pases conserva su letra */
   font-size: clamp(26px, 11cqw, 46px);
   font-style: italic;
@@ -86,10 +90,10 @@
   display: block;
   width: 100%;
   padding: 3.6cqw 2cqw;
-  border: 1px solid #7d5c47;
+  border: 1px solid var(--c-brown-soft);
   border-radius: 999px;
   background: transparent;
-  color: #4a3326;
+  color: var(--c-ink);
   font-family: var(--f-display);
   font-size: clamp(10px, 3.1cqw, 13px);
   font-weight: 600;
@@ -131,10 +135,10 @@
   width: 100%;
   min-width: 0;
   padding: 9px 12px;
-  border: 1px solid #d8c8b8;
+  border: 1px solid rgb(146 113 93 / 0.4);
   border-radius: 10px;
   background: #fff;
-  color: #4a3326;
+  color: var(--c-ink);
   font: inherit;
   font-size: 15px;
   font-weight: 400;
@@ -145,7 +149,7 @@
 .rsvp__field input:focus,
 .rsvp__field select:focus {
   outline: none;
-  border-color: #7d5c47;
+  border-color: var(--c-brown-soft);
 }
 
 .rsvp__choice {
@@ -166,7 +170,7 @@
 }
 
 .rsvp__choice input {
-  accent-color: #7d5c47;
+  accent-color: var(--c-brown-soft);
 }
 
 .rsvp__hint {

@@ -1,9 +1,9 @@
 /* Itinerario: línea de tiempo en zigzag.
    Tamaños en cqw (ancho de la columna) para que crezcan parejo; el segundo valor de min() es el tope. */
 .places {
-  --it-cafe: #6b3e2a;
-  --it-oro: #b8923f;
-  --it-crema: #f3ecdd;
+  --it-cafe: var(--c-brown);
+  --it-oro: var(--c-gold);
+  --it-crema: var(--c-ivory);
 
   overflow: hidden;
   padding: 4rem 0.5rem 1.5rem;
@@ -38,6 +38,8 @@
 .zigzag__part {
   position: relative;
   padding: 3.25rem 0; /* aire entre los eventos (arriba y abajo igual: el punto queda al centro) */
+  --line-w: 0.75px; /* grosor de la línea dorada */
+  --dot: 11px; /* diámetro del círculo */
 }
 
 .zigzag__part::before {
@@ -45,8 +47,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(50% - 0.5px);
-  width: 1px;
+  left: calc(50% - var(--line-w) / 2); /* centrada exactamente */
+  width: var(--line-w);
   background: var(--it-oro);
   transform: scaleY(var(--draw, 0));
   transform-origin: top;
@@ -57,8 +59,8 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 18px;
   align-items: center;
+  --gutter: 14px; /* el mismo margen junto a la línea y junto al borde, en las dos columnas */
 }
 
 .event__when,
@@ -67,6 +69,7 @@
   flex-direction: column;
   grid-row: 1;
   align-items: center;
+  padding-inline: var(--gutter);
   text-align: center;
 }
 
@@ -82,12 +85,12 @@
 
 .event__dot {
   position: absolute;
-  top: calc(50% - 7px);
-  left: calc(50% - 7px);
+  top: calc(50% - var(--dot) / 2);
+  left: calc(50% - var(--dot) / 2);
   z-index: 1;
   box-sizing: border-box;
-  width: 14px;
-  height: 14px;
+  width: var(--dot);
+  height: var(--dot);
   border: 1px solid var(--it-oro);
   border-radius: 50%;
   background: var(--it-crema);
@@ -115,7 +118,7 @@
 
 /* Fotos en marco polaroid, inclinadas hacia lados contrarios */
 .event__photo {
-  width: min(43cqw, 210px);
+  width: min(100%, 210px); /* llena la columna: mismo margen a ambos lados */
   box-shadow: 0 10px 22px rgb(60 40 25 / 0.26);
   rotate: -4deg;
 }
@@ -152,7 +155,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
-  margin-top: 1rem;
+  margin-top: 1.5rem; /* separación entre la dirección y el botón */
   padding: 0.7em 1em;
   border: 1px solid var(--it-cafe);
   border-radius: 999px;

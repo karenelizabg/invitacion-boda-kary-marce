@@ -14,7 +14,7 @@
   content: '';
   position: absolute;
   inset: 7cqw 8.5cqw;
-  background: url('/images/cafe.jpg') center / cover, #54301f;
+  background: url('/images/cafe.jpg') center / cover, var(--c-brown);
   background-blend-mode: luminosity; /* textura de la foto, tono del color de arriba */
   box-shadow: 0 14px 28px rgba(30, 18, 10, 0.35);
   rotate: 12deg;
@@ -35,7 +35,7 @@
   transition: rotate 0.4s ease;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #4a3326;
+  color: var(--c-ink);
   font-family: var(--f-display);
   text-align: center;
 }

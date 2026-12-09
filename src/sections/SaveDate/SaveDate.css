@@ -47,7 +47,7 @@
 
 /* Calendario: mes en mayúsculas espaciadas, números grandes y el día de la boda dentro de un óvalo */
 .save__calendar {
-  --cal-ink: #5a3e2b;
+  --cal-ink: var(--c-ink);
   color: var(--cal-ink);
 }
 
@@ -90,7 +90,7 @@
 /* Día de la boda: corazón detrás del número */
 .save__cell.is-selected {
   z-index: 0;
-  color: #3b2a1e;
+  color: var(--c-ink);
 }
 
 .save__heart {
@@ -102,7 +102,7 @@
   transform: translate(-50%, -50%);
   z-index: -1;
   fill: transparent;
-  stroke: #c9a978;
+  stroke: var(--c-gold);
   stroke-width: 1.1;
   stroke-linejoin: round;
   overflow: visible;

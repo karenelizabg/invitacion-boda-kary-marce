@@ -45,8 +45,8 @@ export default function Envelope({ config, couple, onOpen, onDone }) {
         <div className="env__part env__pocket env__pocket--bottom" />
         {/* Dobleces finos del sobre: una línea de luz y otra de sombra, siempre de 1 px */}
         <svg className="env__part env__creases" viewBox="0 0 100 74" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0L50 42.9M100 0L50 42.9M0 74L50 37L100 74" className="env__crease-shade" />
-          <path d="M0 0L50 42.9M100 0L50 42.9M0 74L50 37L100 74" className="env__crease-light" transform="translate(0 0.4)" />
+          <path d="M0 0L50 42.9M100 0L50 42.9M0 74L50 42.9L100 74" className="env__crease-shade" />
+          <path d="M0 0L50 42.9M100 0L50 42.9M0 74L50 42.9L100 74" className="env__crease-light" transform="translate(0 0.4)" />
         </svg>
         <div className="env__flapwrap">
           {/* Solapa con la punta redondeada */}

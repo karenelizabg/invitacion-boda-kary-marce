@@ -6,9 +6,10 @@
 }
 
 .gallery {
+  --gap-x: 1.25rem; /* separación entre las dos columnas */
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.25rem 0.9rem;
+  gap: 2.75rem var(--gap-x);
   max-width: 40rem;
   margin: 0 auto;
   padding: 1rem 0 0.5rem;
@@ -22,12 +23,12 @@
 .gallery__frame {
   position: relative;
   margin: 0;
-  box-shadow: 0 10px 22px rgba(35, 50, 74, 0.22);
-  transform: rotate(-3deg);
+  box-shadow: 0 8px 18px rgba(89, 69, 54, 0.2); /* misma sombra, suave, en todos los marcos */
+  transform: rotate(-2deg);
 }
 
 .gallery__item--right .gallery__frame {
-  transform: rotate(2.5deg);
+  transform: rotate(1.8deg);
 }
 
 /* Foto horizontal: ocupa las dos columnas y no se escalona */
@@ -42,6 +43,7 @@
 
 @media (min-width: 52rem) {
   .gallery {
-    gap: 3rem 1.5rem;
+    --gap-x: 1.75rem;
+    gap: 3.25rem var(--gap-x);
   }
 }

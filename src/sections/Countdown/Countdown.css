@@ -5,7 +5,7 @@
   align-content: center;
   min-height: 100vh;
   min-height: 100lvh; /* alto completo, también cuando el navegador del celular esconde sus barras */
-  background: #5a3e2b; /* café, igual que el calendario */
+  background: var(--c-brown); /* café, igual que el calendario */
 }
 
 .countdown {
@@ -41,6 +41,11 @@
   z-index: 1;
 }
 
+/* Más espacio entre «Falta muy poco» y los números */
+.countdown .heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.4rem);
+}
+
 .countdown__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -52,16 +57,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: 0.25rem;
+  padding-inline: 0.7rem; /* más aire entre los cuatro bloques */
 }
 
 .countdown__unit + .countdown__unit {
-  border-left: 1px solid rgba(247, 241, 231, 0.25);
+  border-left: 0.5px solid rgba(247, 241, 231, 0.4); /* línea más delgada */
 }
 
 .countdown__value {
   font-family: var(--f-display);
-  font-size: clamp(2.6rem, 13vw, 4.8rem);
+  font-size: clamp(2.1rem, 10.5vw, 4rem);
   font-weight: 300;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -73,7 +78,7 @@
   font-weight: 300;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fff8ee; /* casi blanco, para leerse sobre la foto */
+  color: var(--c-ivory); /* casi blanco, para leerse sobre la foto */
   text-shadow: 0 1px 4px rgba(40, 24, 14, 0.6);
 }
 

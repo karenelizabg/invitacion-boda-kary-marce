@@ -1,7 +1,7 @@
 .section.datebar {
   padding-block: 3rem;
-  background: #5a3e2b; /* café medio */
-  color: #f6efe4;
+  background: var(--c-brown); /* café principal */
+  color: var(--c-ivory);
   text-align: center;
 }
 
@@ -69,7 +69,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   background: transparent;
-  color: #f6efe4;
+  color: var(--c-ivory);
 }
 
 .datebar .btn.datebar__button:hover {

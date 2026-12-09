@@ -11,29 +11,38 @@
   /* Textura de papel (papel.jpg) teñida de café. El velo del mismo tono la suaviza:
      subir su opacidad (0.6) = menos textura. */
   background:
-    linear-gradient(rgb(128 90 66 / 0.6), rgb(128 90 66 / 0.6)),
+    linear-gradient(rgb(146 113 93 / 0.6), rgb(146 113 93 / 0.6)),
     url('/images/papel.jpg') center / cover,
-    #8c6851;
+    var(--c-brown-soft);
   background-blend-mode: normal, multiply, normal;
-  color: #f8f3ea;
+  color: var(--c-ivory);
   box-shadow: 0 10px 24px rgba(74, 51, 38, 0.25);
 }
 
-/* Marco de doble línea blanca, metido hacia adentro */
+/* Dos marcos blancos metidos hacia adentro: el exterior más firme y el interior más delicado */
 .polaroids__card {
   position: relative;
 }
 
+.polaroids__card::before,
 .polaroids__card::after {
   content: '';
   position: absolute;
-  inset: 0.55rem;
-  border: 3px double #fff;
   pointer-events: none;
 }
 
+.polaroids__card::after {
+  inset: 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.9);
+}
+
+.polaroids__card::before {
+  inset: 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+
 .polaroids__card .family {
-  gap: 1.4rem;
+  gap: 2rem; /* más aire entre padres de la novia, padres del novio y padrinos */
 }
 
 .polaroids__card .family__intro {
@@ -43,7 +52,7 @@
 }
 
 .polaroids__card .family__group + .family__intro {
-  margin-top: 0.75rem;
+  margin-top: 1.1rem;
 }
 
 .polaroids__card .family__title {
@@ -51,18 +60,19 @@
   font-family: var(--f-venue);
   font-size: 0.85rem;
   font-weight: 400; /* Forum solo tiene este grosor */
-  color: #f1dfc4;
+  color: var(--c-beige);
 }
 
 .polaroids__card .family__person {
-  font-size: min(4.9cqi, 1.5rem);
+  font-size: min(5.3cqi, 1.62rem);
 }
 
-/* Las fotos van en zigzag y se enciman: izquierda, derecha, izquierda… */
+/* Las fotos van en zigzag y se enciman: izquierda (más grande), derecha (más chica)…
+   La diferencia de tamaño y de inclinación hace que la composición se vea intencional. */
 .polaroids__item {
   position: relative;
   z-index: 1;
-  width: 46%;
+  width: 42%;
 }
 
 .polaroids__card + .polaroids__item {
@@ -74,19 +84,20 @@
 }
 
 .polaroids__item:nth-of-type(odd) {
-  margin-left: 44%;
+  margin-left: 48%;
 }
 
 .polaroids__item:nth-of-type(even) {
-  margin-left: 12%;
+  width: 50%;
+  margin-left: 10%;
 }
 
 .polaroids__frame {
   margin: 0;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
-  transform: rotate(5deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  transform: rotate(2.5deg);
 }
 
 .polaroids__item:nth-of-type(even) .polaroids__frame {
-  transform: rotate(-5deg);
+  transform: rotate(-6.5deg);
 }

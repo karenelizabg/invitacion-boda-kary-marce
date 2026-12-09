@@ -10,7 +10,7 @@
   border: 1px solid var(--c-line);
   border-radius: 50%;
   background: color-mix(in srgb, var(--c-surface) 65%, transparent);
-  color: #7d5c47;
+  color: var(--c-brown-soft);
   backdrop-filter: blur(8px);
   cursor: pointer;
   transition: transform 0.3s var(--ease);

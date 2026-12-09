@@ -7,8 +7,8 @@
   width: 92%;
   /* El aire arriba y abajo evita que el texto toque la curva */
   padding: 28cqi 1rem;
-  background: #f4f3f0;
-  color: #1f1c19;
+  background: var(--c-ivory);
+  color: var(--c-ink);
   /* radio horizontal (mitad de la tarjeta) / radio vertical (qué tan alta es la curva) */
   border-radius: 46cqi / 40cqi;
 }
@@ -38,7 +38,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #4a3326; /* café oscuro */
+  color: var(--c-ink); /* café oscuro */
 }
 
 .family__person {

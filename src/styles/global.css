@@ -2,16 +2,24 @@
    Los valores de abajo son solo respaldos mientras carga el tema. */
 
 :root {
-  --c-bg: #f7f1e7;
-  --c-bg-alt: #ede2d0;
-  --c-surface: #fbf8f2;
-  --c-text: #23324a;
-  --c-muted: #5f6b7c;
-  --c-primary: #2f4a6d;
-  --c-on-primary: #f7f1e7;
-  --c-secondary: #a9bfd4;
-  --c-accent: #c9a978;
-  --c-line: rgba(35, 50, 74, 0.16);
+  /* Paleta de la invitación (la misma que `theme.colors` en src/data/index.js) */
+  --c-ivory: #f5f0e5; /* fondo principal */
+  --c-beige: #eae1d1; /* fondo secundario */
+  --c-brown: #634331; /* café principal */
+  --c-brown-soft: #92715d; /* café secundario */
+  --c-gold: #b99a61; /* dorado */
+  --c-ink: #594536; /* texto oscuro */
+
+  --c-bg: var(--c-ivory);
+  --c-bg-alt: var(--c-beige);
+  --c-surface: #faf6ee;
+  --c-text: var(--c-ink);
+  --c-muted: var(--c-brown-soft);
+  --c-primary: var(--c-brown);
+  --c-on-primary: var(--c-ivory);
+  --c-secondary: var(--c-gold);
+  --c-accent: var(--c-gold);
+  --c-line: rgba(89, 69, 54, 0.16);
 
   --f-script: 'Pinyon Script', cursive;
   --f-names: 'Pinyon Script', cursive;
@@ -27,7 +35,7 @@
   --container: 68rem;
   /* Ancho de la invitación: columna tipo celular; en escritorio el resto de la pantalla es un color sólido */
   --column: min(100vw, 540px);
-  --outer: #d8d3ca; /* beige grisáceo del relleno lateral */
+  --outer: var(--c-beige); /* relleno lateral en escritorio */
 }
 
 *,
@@ -163,12 +171,12 @@ button {
 .section.gallery-section {
   background:
     linear-gradient(
-      rgb(238 231 215),
-      rgb(238 231 215 / 0.6) 6rem,
-      rgb(238 231 215 / 0.6) calc(100% - 6rem),
-      rgb(238 231 215)
+      var(--c-ivory),
+      rgb(245 240 229 / 0.6) 6rem,
+      rgb(245 240 229 / 0.6) calc(100% - 6rem),
+      var(--c-ivory)
     ),
     url('/images/textura-flores.jpg') center / cover,
-    #f6efe3;
+    var(--c-ivory);
   background-blend-mode: normal, multiply;
 }

@@ -28,13 +28,13 @@
   letter-spacing: 0.07em;
   line-height: 1.22;
   text-transform: uppercase;
-  color: #5a3e2b;
+  color: var(--c-ink);
 }
 
 .intro__greeting-initial {
   margin-right: -0.11em;
   font-family: var(--f-script);
-  font-size: 2.89em;
+  font-size: 2.4em;
   line-height: 0;
   letter-spacing: 0;
   text-transform: none;
@@ -51,8 +51,8 @@
   font-weight: 400;
   font-size: clamp(1.1rem, 4.8cqi, 1.2rem);
   letter-spacing: 0.01em;
-  line-height: 1.45;
-  color: #5a3e2b;
+  line-height: 1.62;
+  color: var(--c-ink);
 }
 
 .intro__highlight {
@@ -62,7 +62,7 @@
   font-size: clamp(3.2rem, 14cqi, 4.4rem);
   font-weight: 400;
   line-height: 1.2;
-  color: #5a3e2b;
+  color: var(--c-ink);
 }
 
 /* Fecha entre líneas */
@@ -71,7 +71,7 @@
   font-family: var(--f-display);
   line-height: 1;
   text-transform: uppercase;
-  color: #5a3e2b;
+  color: var(--c-ink);
 }
 
 .datelines__grid {
@@ -132,7 +132,7 @@
   position: absolute;
   right: -1rem;
   bottom: -1.7rem;
-  width: 48%; /* tamaño de las flores */
+  width: 40%; /* tamaño de las flores */
   height: auto;
   scale: -1 1; /* volteadas en espejo; quitar esta línea para el original */
   rotate: 18deg; /* giro hacia la derecha */
@@ -152,7 +152,7 @@
 .intro__date {
   margin-top: 2.5rem;
   text-align: center;
-  color: #5a3e2b; /* mismo café que el resto del texto */
+  color: var(--c-ink); /* mismo café que el resto del texto */
 }
 
 .intro__partners {

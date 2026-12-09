@@ -97,17 +97,25 @@ export const invitation = {
   /* 7 ─ TEMA ─────────────────────────────────────────────────────────────── */
   theme: {
     // Paleta: arena y azul.
+    // Paleta única de la invitación: los fondos son de la misma familia cálida (no tienen que ser iguales).
     colors: {
-      bg: '#F2EADD', // fondo de todas las secciones (beige claro)
-      bgAlt: '#EDE2D0', // fondo alterno (arena)
-      surface: '#FBF8F2', // tarjetas
-      text: '#23324A',
-      muted: '#5F6B7C',
-      primary: '#2F4A6D', // azul profundo (secciones oscuras, botones)
-      onPrimary: '#F7F1E7',
-      secondary: '#A9BFD4', // azul suave
-      accent: '#C9A978', // arena dorada (detalles)
-      line: 'rgba(35, 50, 74, 0.16)',
+      ivory: '#F5F0E5', // fondo principal (marfil cálido)
+      beige: '#EAE1D1', // fondo secundario
+      brown: '#634331', // café principal
+      brownSoft: '#92715D', // café secundario
+      gold: '#B99A61', // dorado
+      ink: '#594536', // texto oscuro
+      // Roles que usan los componentes, apuntando a la paleta de arriba
+      bg: '#F5F0E5', // fondo de las secciones
+      bgAlt: '#EAE1D1', // fondo alterno
+      surface: '#FAF6EE', // tarjetas
+      text: '#594536',
+      muted: '#92715D',
+      primary: '#634331', // secciones oscuras y botones
+      onPrimary: '#F5F0E5',
+      secondary: '#B99A61', // títulos pequeños sobre secciones oscuras
+      accent: '#B99A61', // detalles dorados
+      line: 'rgba(89, 69, 54, 0.16)',
     },
     fonts: {
       script: '"Pinyon Script", cursive', // nombres, letra cursiva
