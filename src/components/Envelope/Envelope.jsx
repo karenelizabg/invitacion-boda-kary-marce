@@ -39,6 +39,11 @@ export default function Envelope({ config, couple, event, onOpen, onDone }) {
             <Names text={couple.displayNames} />
           </p>
         </div>
+        {/* Ramitos de gypsophila: dos a cada lado, detrás de la polaroid y de los alcatraces.
+            (Los del frente del sobre, 'l3' y 'r3', y los metidos en el corazón ya no se usan.) */}
+        {['l1', 'l2', 'r2', 'r1'].map((k) => (
+          <img key={k} className={`env__baby env__baby--${k}`} src={img('sobre-flor.webp')} alt="" />
+        ))}
         {config.photo && (
           <div className="env__photo polaroid polaroid--cuadrado">
             <img src={config.photo} alt={`Foto de ${couple.displayNames}`} />

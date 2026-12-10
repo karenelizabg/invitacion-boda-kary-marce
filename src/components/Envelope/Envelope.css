@@ -230,7 +230,8 @@
 }
 
 .env__seal,
-.env__flowers {
+.env__flowers,
+.env__baby {
   position: absolute;
   pointer-events: none;
   user-select: none;
@@ -251,6 +252,7 @@
 /* Cerrado: carta y foto ocultas, para que no asomen bajo el borde de la foto del sobre */
 .envelope-screen.is-closed .env__letter,
 .envelope-screen.is-closed .env__photo,
+.envelope-screen.is-closed .env__baby,
 .envelope-screen.is-closed .env__flowers {
   visibility: hidden;
 }
@@ -278,6 +280,24 @@
   opacity: 0;
   transform: translateY(calc(var(--h) * 0.1));
   filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.28));
+  transition: transform 1.1s var(--ease) 0.55s, opacity 0.8s var(--ease) 0.4s;
+}
+/* Cada ramito: posición, tamaño e inclinación (scale: -1 1 lo voltea para el lado derecho) */
+/* Dos ramitos apoyados sobre el frente del sobre (delante del bolsillo): ahí se ven mejor, sobre el beige */
+.env__baby--l1 { left: 5%; height: calc(var(--h) * 0.88); rotate: -6deg; }
+.env__baby--l2 { left: 17%; height: calc(var(--h) * 0.6); rotate: 4deg; }
+.env__baby--r1 { right: 5.5%; height: calc(var(--h) * 1.05); rotate: 6deg; scale: -1 1; }
+.env__baby--r2 { right: 17%; height: calc(var(--h) * 0.7); rotate: -4deg; scale: -1 1; }
+.env .env__baby--l3 { z-index: 6; left: 5%; bottom: 7%; height: calc(var(--h) * 0.5); rotate: 38deg; }
+.env .env__baby--r3 { z-index: 6; right: 5%; bottom: 7%; height: calc(var(--h) * 0.5); rotate: -38deg; scale: -1 1; }
+/* Ramitos de gypsophila (nube) a los dos lados; siempre dentro del ancho del sobre */
+.env__baby {
+  z-index: 3; /* detrás del bolsillo: solo asoma la parte de arriba */
+  bottom: 0;
+  width: auto;
+  opacity: 0;
+  transform: translateY(calc(var(--h) * 0.1));
+  filter: drop-shadow(0 2px 4px rgb(60 40 25 / 0.45)); /* sombra cercana: el blanco se despega del encaje */
   transition: transform 1.1s var(--ease) 0.55s, opacity 0.8s var(--ease) 0.4s;
 }
 .env__hit {
@@ -330,6 +350,14 @@
   opacity: 1;
   transform: translateY(calc(var(--h) * -0.27));
 }
+.envelope-screen:not(.is-closed) .env__baby--l3,
+.envelope-screen:not(.is-closed) .env__baby--r3 {
+  transform: none; /* ya están en su lugar, no suben */
+}
+.envelope-screen:not(.is-closed) .env__baby {
+  opacity: 1;
+  transform: translateY(calc(var(--h) * -0.26));
+}
 .envelope-screen.is-opening .env__letter {
   /* sube y se agranda: queda grande, con su base escondida en el bolsillo */
   transform: translateY(calc(var(--h) * -0.36)) rotate(-7deg) scale(1.3); /* el corazón queda girado a la izquierda */
@@ -351,6 +379,14 @@
 .envelope-screen.is-leaving .env__flowers {
   transform: translateY(calc(var(--h) * -0.27)) scale(1.12);
   opacity: 0;
+}
+.envelope-screen.is-leaving .env__baby {
+  transform: translateY(calc(var(--h) * -0.26)) scale(1.12);
+  opacity: 0;
+}
+.envelope-screen.is-leaving .env__baby--l3,
+.envelope-screen.is-leaving .env__baby--r3 {
+  transform: translateY(220px); /* bajan con el sobre */
 }
 .envelope-screen.is-leaving .env__letter {
   transform: translateY(calc(var(--h) * -0.36)) rotate(-7deg) scale(1.45);
