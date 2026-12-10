@@ -251,7 +251,7 @@ export const invitation = {
         message: 'especialmente para ti. ¡Nos encantará compartir este día contigo!',
         passes: 2, // pases cuando el enlace no trae número (tudominio.com/ a secas)
         allowedPasses: [1, 2, 3, 4, 5, 6, 9], // por invitado se manda el enlace con su número: tudominio.com/3
-        deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
+        deadline: '2027-03-01', // fecha límite para confirmar; vacío = no se muestra
         countryCode: '52',
         // Números confirmados por Kary y Marce.
         contacts: [

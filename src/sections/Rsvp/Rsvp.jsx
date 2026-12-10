@@ -80,10 +80,6 @@ export default function Rsvp({
             </strong>
             {message}
           </p>
-          {deadline && (
-            <p className="rsvp__deadline">Confirma antes del {formatDeadline(deadline, data.event.locale)}</p>
-          )}
-
           {!open ? (
             <button type="button" className="rsvp__button" onClick={() => setOpen(true)}>
               Confirma tu asistencia
@@ -171,9 +167,13 @@ export default function Rsvp({
               </button>
             </form>
           )}
+          {deadline && (
+            <p className="rsvp__deadline">Favor de confirmar antes del {formatDeadline(deadline, data.event.locale)}</p>
+          )}
+          {/* El sello va pegado al borde de abajo de la tarjeta */}
+          <img className="rsvp__seal" src={img('rsvp-sello-flor.webp')} alt="" />
         </div>
 
-        <img className="rsvp__seal" src={img('rsvp-sello-flor.webp')} alt="" />
       </Reveal>
     </Section>
   )
