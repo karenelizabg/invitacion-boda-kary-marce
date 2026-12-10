@@ -4,6 +4,7 @@
 }
 
 .closing__inner {
+  width: 100%; /* ancho de la columna, no del texto: así la polaroid no cambia de tamaño con la letra */
   display: flex;
   flex-direction: column;
   align-items: center;

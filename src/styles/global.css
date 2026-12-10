@@ -49,7 +49,7 @@ html {
   /* El tamaño del texto no depende de los ajustes del celular (letra grande, texto más chico, etc.):
      1) `rem` parte de 16px fijos, no del tamaño de letra que el usuario eligió en su navegador;
      2) se apaga el autoajuste de texto de Chrome/Samsung/Safari/Firefox. */
-  font-size: 16px;
+  font-size: 16px !important; /* fijo: de aquí salen todos los `rem`; `!important` evita que el plugin de vite.config.js lo compense */
   -webkit-text-size-adjust: 100%;
   -moz-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -57,6 +57,7 @@ html {
 
 body {
   margin: 0;
+  font-size: 16px; /* base del texto: el plugin de vite.config.js la compensa si el navegador agranda el texto; lo que no tiene tamaño propio la hereda */
   overflow-x: hidden; /* sin desplazamiento de lado en el celular */
   background: var(--outer);
   color: var(--c-text);

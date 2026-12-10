@@ -22,7 +22,7 @@
   /* Igual que el título de la invitación Nardo: inicial caligráfica y el resto en Forum mayúsculas */
   margin: 0 -6cqi 1.4rem;
   text-align: center;
-  white-space: pre; /* solo corta donde el texto trae el salto de línea */
+  white-space: pre-line; /* respeta el salto de línea del texto y, si la letra sale más grande, deja bajar de renglón */
   font-family: var(--f-venue);
   font-size: min(6.4cqi, 27px);
   letter-spacing: 0.07em;
@@ -67,7 +67,7 @@
 
 /* Fecha entre líneas */
 .datelines {
-  margin: 2.5rem 0 0;
+  margin: 2.5rem -9cqi 0; /* sale del margen lateral del panel: así, si la letra sale más grande, la fecha tiene todo el ancho */
   font-family: var(--f-display);
   line-height: 1;
   text-transform: uppercase;
@@ -76,7 +76,7 @@
 
 .datelines__grid {
   display: grid;
-  grid-template-columns: 6.3rem auto 6.3rem; /* el 6.3rem es el largo de las líneas */
+  grid-template-columns: minmax(6.3rem, max-content) auto minmax(6.3rem, max-content); /* 6.3rem = largo de las líneas; si el texto sale más grande, la columna crece */
   justify-content: center;
   column-gap: 1rem;
 }

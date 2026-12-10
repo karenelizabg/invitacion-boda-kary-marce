@@ -132,6 +132,8 @@
   font-family: var(--f-script);
   font-size: min(9.4cqw, 45px);
   font-weight: 400;
+  max-width: 100%;
+  overflow-wrap: anywhere; /* si la letra sale más grande, no se sale de su columna */
 }
 
 .event__name {
