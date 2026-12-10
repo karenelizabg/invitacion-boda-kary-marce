@@ -70,7 +70,7 @@ export const invitation = {
       name: 'Rancho El Volado',
       photo: img('lugar-recepcion.jpg'),
       address: 'Revolución 555, Autlán',
-      mapsUrl: '', // PENDIENTE
+      mapsUrl: 'https://maps.app.goo.gl/MP4Ck366GNS2GQg59',
     },
   },
 
