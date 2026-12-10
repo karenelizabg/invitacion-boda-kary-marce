@@ -146,8 +146,8 @@ export const invitation = {
     enabled: true, // poner false para quitar el sobre
     // La fecha de arriba del sobre sale de `event.date`. Para escribir otro texto: date: '10 · 04 · 2027'
     hint: 'Haz click para abrir', // texto debajo del sobre
-    caption: 'Nuestra boda', // texto de la tarjeta, arriba de los nombres
-    photo: img('foto-sobre.jpg'), // foto de la pareja que sale del sobre
+    caption: '', // texto opcional arriba de los nombres en la tarjeta (antes: 'Nuestra boda')
+    photo: img('foto-sobre.jpg'), // foto de la pareja (polaroid) que sale del sobre
   },
 
   /* 9 ─ SECCIONES ────────────────────────────────────────────────────────── */

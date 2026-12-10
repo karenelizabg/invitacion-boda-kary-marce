@@ -34,7 +34,7 @@ export default function Envelope({ config, couple, event, onOpen, onDone }) {
       <div className="env">
         <div className="env__part env__back" />
         <div className="env__letter">
-          <p className="env__letter-tag">{config.caption}</p>
+          {config.caption && <p className="env__letter-tag">{config.caption}</p>}
           <p className="env__letter-names">
             <Names text={couple.displayNames} />
           </p>
