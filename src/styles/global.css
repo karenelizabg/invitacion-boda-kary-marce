@@ -46,7 +46,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* El tamaño del texto no depende de los ajustes del celular (letra grande, texto más chico, etc.):
+     1) `rem` parte de 16px fijos, no del tamaño de letra que el usuario eligió en su navegador;
+     2) se apaga el autoajuste de texto de Chrome/Samsung/Safari/Firefox. */
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
