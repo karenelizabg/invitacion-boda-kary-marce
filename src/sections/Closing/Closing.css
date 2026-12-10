@@ -22,11 +22,17 @@
   max-width: 28rem;
   font-family: var(--f-closing); /* Tangerine */
   font-style: normal; /* Tangerine ya es caligráfica; sin cursiva falsa */
-  font-weight: 700; /* negritas: Tangerine no tiene más grosor, el contorno la engrosa un poco más */
-  -webkit-text-stroke: 0.6px currentColor;
+  font-weight: 400; /* el mensaje va sin negritas; solo el renglón de `highlight` va en negritas */
   line-height: 1.15;
   white-space: pre-line; /* respeta el salto de línea (\n) del mensaje */
   font-size: clamp(1.25rem, 6.5vw, 2.1rem); /* Tangerine es de letra chica: se agranda; el tope evita que el primer renglón se parta */
+}
+
+/* Renglón destacado (¡Gracias por acompañarnos!): Tangerine no tiene más grosor, el contorno la engrosa */
+.closing__message--highlight {
+  margin-top: -1rem; /* pegado al mensaje, como un renglón más */
+  font-weight: 700;
+  -webkit-text-stroke: 0.6px currentColor;
 }
 
 /* Fecha centrada en la franja de abajo de la polaroid */

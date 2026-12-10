@@ -18,7 +18,7 @@ export default function Closing({ data, message, highlight, photo }) {
           </figure>
         )}
         {message && <p className="closing__message">{message}</p>}
-        {highlight && <p className="closing__message">{highlight}</p>}
+        {highlight && <p className="closing__message closing__message--highlight">{highlight}</p>}
         {!photo && <p className="eyebrow">{date}</p>}
       </Reveal>
     </Section>

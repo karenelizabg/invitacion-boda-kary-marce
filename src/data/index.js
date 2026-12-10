@@ -300,8 +300,8 @@ export const invitation = {
       type: 'closing',
       enabled: true,
       props: {
-        message: 'El amor es una bendición de Dios, y compartirlo\ncon ustedes hace este día aún más especial.\n¡Gracias por acompañarnos!', // \n = salto de línea
-        highlight: '', // renglón aparte debajo del mensaje (antes: '¡Nos vemos pronto!')
+        message: 'El amor es una bendición de Dios, y compartirlo\ncon ustedes hace este día aún más especial.', // \n = salto de línea
+        highlight: '¡Gracias por acompañarnos!', // renglón aparte debajo del mensaje, en negritas
         photo: img('despedida.jpg'),
       },
     },
