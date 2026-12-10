@@ -78,7 +78,7 @@ export const invitation = {
   // Cada grupo es un bloque. Agrega, quita o reordena libremente.
   family: {
     groups: [
-      { intro: 'Con el amor de nuestras familias', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
+      { intro: 'Con la bendición de nuestros padres', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
       { title: 'Padres del novio', people: ['José Antonio Torres Padilla', 'Isabel Salazar Alvalos'] },
       { intro: 'Y nuestros padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
     ],
