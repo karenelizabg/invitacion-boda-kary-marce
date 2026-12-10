@@ -61,7 +61,7 @@ export const invitation = {
       name: 'Catedral de la Santísima Trinidad de Autlán',
       photo: img('lugar-ceremonia.jpg'),
       address: 'Calle Hidalgo 74, Autlán',
-      mapsUrl: '', // PENDIENTE: enlace de Google Maps
+      mapsUrl: 'https://maps.app.goo.gl/GLXehfrXszRTX9wL6',
     },
     reception: {
       label: 'Recepción',
