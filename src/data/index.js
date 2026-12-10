@@ -253,7 +253,7 @@ export const invitation = {
         allowedPasses: [1, 2, 3, 4, 5, 6, 9], // por invitado se manda el enlace con su número: tudominio.com/3
         deadline: '', // sin fecha límite; para mostrarla poner ej. '2027-03-01'
         countryCode: '52',
-        // PENDIENTE: confirmar a quién pertenece cada número.
+        // Números confirmados por Kary y Marce.
         contacts: [
           { label: 'Kary', number: '3173831808' },
           { label: 'Marce', number: '3171047139' },
