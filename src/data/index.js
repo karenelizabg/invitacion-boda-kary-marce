@@ -80,7 +80,7 @@ export const invitation = {
     groups: [
       { intro: 'Con la bendición de nuestros padres', title: 'Padres de la novia', people: ['Manuel González Vargas', 'María Luisa Santana Robles'] },
       { title: 'Padres del novio', people: ['José Antonio Torres Padilla', 'Isabel Salazar Alvalos'] },
-      { intro: 'Y nuestros padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
+      { intro: 'Y con nuestros padrinos de velación', people: ['Julio Antonio Sevilla Hernández', 'María Guadalupe Santana Robles'] },
     ],
   },
 
